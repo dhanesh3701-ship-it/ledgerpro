@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LedgerPro</title>
+<meta name="claude:search" content="LedgerPro is an accounting web app with company books, vouchers, sales and purchase invoices, GST, stock and financial reports. It has online saving, backup download and restore.">
+<style>
+:root{--nav:#480f17;--nav2:#63151f;--bg:var(--t0);--card:var(--t1);--ink:var(--t2);--muted:var(--t3);--line:var(--t4);--blue:var(--t5);--blue2:var(--t6);--gold:#e51934;--green:var(--t7);--red:var(--t8);--shadow:0 7px 24px #4d10180d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.layout{display:flex;min-height:100vh}.sidebar{width:255px;background:var(--nav);color:#f2dcdf;padding:20px 14px;display:flex;flex-direction:column;flex-shrink:0}.brand{display:flex;gap:10px;align-items:center;padding:4px 10px 24px;color:#ffffff;font-size:19px;font-weight:800;letter-spacing:-.5px}.brandmark{width:35px;height:35px;border-radius:11px;background:linear-gradient(140deg,#d0848e,#c9162e);display:grid;place-items:center;font-size:18px}.navtitle{font-size:10px;letter-spacing:1.5px;color:#e72b44;text-transform:uppercase;padding:13px 12px 7px}.nav{display:grid;gap:3px}.nav button{background:none;color:#dca2aa;border:0;text-align:left;padding:10px 12px;border-radius:8px;display:flex;align-items:center;gap:12px;font-size:13px}.nav button:hover,.nav button.active{background:#870f1f;color:#ffffff;border-left:3px solid #ea3e55}.nav button .ic{width:18px;text-align:center;font-size:16px}.nav button.sub{padding-left:40px;font-size:12px}.sidefoot{margin-top:auto;border-top:1px solid #6a1622;padding:16px 11px 3px;color:var(--t9);font-size:11px}
+.main{flex:1;min-width:0}.top{height:70px;background:var(--t1);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;gap:15px}.crumb{font-size:13px;color:var(--muted)}.crumb b{color:var(--ink)}.topright{display:flex;align-items:center;gap:12px}.selectco{border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:var(--t1);min-width:195px;color:var(--ink)}.fy{font-size:11px;color:var(--muted);white-space:nowrap}.avatar{width:34px;height:34px;border-radius:50%;background:var(--t10);color:var(--blue);display:grid;place-items:center;font-weight:800}
+.wrap{max-width:1500px;padding:27px 30px;margin:auto}.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:22px}.kicker{color:var(--t11);font-weight:750;font-size:10px;letter-spacing:1.2px;text-transform:uppercase}.heading h1{font-size:26px;letter-spacing:-.7px;margin:5px 0}.heading p{margin:0;color:var(--muted);font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--t1);color:var(--t12);padding:9px 13px;border-radius:8px;font-weight:650;font-size:12px}.btn.primary{background:linear-gradient(135deg,#cc172f,#7e0e1d);border-color:#cc172f;color:#ffffff}.btn.gold{background:linear-gradient(135deg,#cf818b,#c9162e);border-color:#e51934;color:#480f17}.btn:hover{filter:brightness(.97)}.btn.small{padding:6px 9px;font-size:11px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}.stat,.panel,.tile,.company{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}.stat{padding:16px 18px}.stathead{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.staticon{width:30px;height:30px;border-radius:9px;background:var(--t13);color:var(--t11);display:grid;place-items:center;font-size:15px}.value{font-size:24px;font-weight:800;letter-spacing:-.7px;margin:10px 0 3px}.hint{font-size:10px;color:var(--muted)}.green{color:var(--green)}.red{color:var(--red)}
+.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:15px}.panel{padding:17px;margin-bottom:15px;min-width:0}.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.panelhead h3{font-size:14px;margin:0}.muted{color:var(--muted)}.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.quick button{padding:12px;text-align:left;border:1px solid var(--line);background:var(--t1);border-radius:9px;color:var(--ink);font-weight:650;font-size:12px}.quick button span{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:3px}.quick button:hover{border-color:var(--t14);background:var(--t15)}
+table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;color:var(--t16);font-size:10px;letter-spacing:.7px;text-transform:uppercase;padding:10px 9px;border-bottom:1px solid var(--line)}td{padding:11px 9px;border-bottom:1px solid var(--t17);font-size:12px}tr:last-child td{border-bottom:0}.right{text-align:right;font-variant-numeric:tabular-nums}.pill{padding:4px 7px;border-radius:20px;background:var(--t18);color:var(--t19);font-size:10px;font-weight:700}.pill.gray{background:var(--t20);color:var(--t21)}.empty{text-align:center;color:var(--muted);padding:28px;font-size:12px}.tablewrap{overflow:auto}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}.search,.filter{padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--t1);min-width:190px;color:var(--ink);font-size:12px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tile{padding:16px}.tile .ticon{width:33px;height:33px;background:var(--blue2);color:var(--blue);display:grid;place-items:center;border-radius:9px}.tile h3{font-size:13px;margin:12px 0 4px}.tile p{font-size:11px;color:var(--muted);margin:0 0 12px}
+.companies{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.company{padding:17px}.company h3{font-size:14px;margin:11px 0 3px}.company p{font-size:11px;color:var(--muted);margin:0}.coicon{width:37px;height:37px;border-radius:10px;background:var(--blue2);color:var(--blue);display:grid;place-items:center;font-weight:800}.companyfoot{border-top:1px solid var(--line);padding-top:12px;margin-top:15px;display:flex;justify-content:space-between;align-items:center}
+.notice{padding:11px 13px;border:1px solid var(--t22);background:var(--t23);color:var(--t24);border-radius:9px;font-size:11px;margin-bottom:15px}
+.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:11px}.field label{font-size:11px;color:var(--t25);font-weight:700}.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--t1);color:var(--ink);width:100%;font-size:12px}.field textarea{min-height:65px;resize:vertical}
+.modalback{position:fixed;inset:0;background:#370c1188;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modalback.show{display:flex}.modal{background:var(--t1);border-radius:14px;width:min(650px,100%);max-height:92vh;overflow:auto;padding:22px;box-shadow:0 25px 80px #310a0f55}.modal h2{font-size:19px;margin:0 0 4px}.modal .desc{font-size:11px;color:var(--muted);margin:0 0 17px}.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}.voucher-lines{border:1px solid var(--line);border-radius:9px;overflow:auto;margin:8px 0 12px}.voucher-lines table{min-width:520px}.voucher-lines input,.voucher-lines select{border:1px solid var(--line);padding:7px;border-radius:6px;width:100%;min-width:100px;font-size:11px}.totalbar{display:flex;justify-content:flex-end;gap:25px;padding:10px 4px;font-size:12px}.balanced{font-weight:750;color:var(--green)}.unbalanced{font-weight:750;color:var(--red)}
+.reportgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.report{background:var(--t1);border:1px solid var(--line);border-radius:11px;padding:16px}.report h3{font-size:13px;margin:0 0 10px}.rline{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--t17);font-size:11px}.rline:last-child{border:0;font-weight:800}
+@media(max-width:1000px){.sidebar{width:220px}.stats{grid-template-columns:repeat(2,1fr)}.companies{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){html,body{max-width:100%;overflow-x:hidden}.layout{display:block}.sidebar{width:100%;padding:10px}.brand{padding:0 8px 10px}.navtitle,.sidefoot{display:none}.nav{display:flex;overflow-x:auto;overflow-y:hidden;gap:4px;padding-bottom:4px;scrollbar-width:thin}.nav button{white-space:nowrap;flex:0 0 auto;min-height:42px;padding:10px;font-size:12px}.nav button.sub{padding-left:9px}.top{height:auto;min-height:58px;padding:10px 12px;flex-wrap:wrap}.topright{gap:7px}.selectco{min-width:0;max-width:52vw;padding:8px}.fy{display:none}.wrap{padding:20px 13px}.heading{display:block}.actions{margin-top:13px}.stats{gap:9px}.stat{padding:12px}.value{font-size:19px}.cols,.reportgrid,.formgrid{grid-template-columns:1fr}.companies,.tiles{grid-template-columns:1fr}.panel{padding:13px;overflow-x:auto}.tablewrap,.voucher-lines{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.quick{grid-template-columns:1fr 1fr}.btn{min-height:42px;touch-action:manipulation}.btn.danger{color:var(--red);border-color:var(--t26);background:var(--t27)}.field input,.field select,.field textarea{font-size:16px}.modal{padding:17px;max-height:94vh}.modalfoot{flex-wrap:wrap}.modalfoot .btn{flex:1}}
+@media print{.sidebar,.top,.actions,.btn{display:none!important}.wrap{max-width:none;padding:0}.panel,.stat,.report{box-shadow:none}}
+
+.login-screen{min-height:100vh;display:grid;grid-template-columns:1.02fr .98fr;background:var(--t28)}.login-art{position:relative;overflow:hidden;min-height:100vh;padding:38px 6vw;background:radial-gradient(circle at 80% 75%,#8a0f20 0,transparent 32%),linear-gradient(145deg,#410e15,#651520 65%,#840f1e);color:#ffffff;display:flex;flex-direction:column}.login-brand{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:800;letter-spacing:-.5px}.login-brand .brandmark{width:43px;height:43px;font-size:21px}.art-copy{margin:auto 0;position:relative;z-index:1}.gold-line{width:55px;height:4px;border-radius:4px;background:#c86d79;margin-bottom:25px}.art-copy h1{font-size:clamp(42px,5vw,68px);line-height:1.04;letter-spacing:-2px;margin:0 0 18px}.art-copy p{max-width:390px;color:#e7c0c5;font-size:15px;line-height:1.8}.art-orbit{position:absolute;right:4vw;bottom:-70px;width:280px;height:280px;border:1px solid #c76d7955;border-radius:50%;display:grid;place-items:center;color:#c86d79;font-size:100px;opacity:.35;box-shadow:0 0 0 28px #c76d790b,0 0 0 58px #c76d7908}.login-foot{font-size:10px;letter-spacing:2px;color:#d899a1}.login-panel{display:grid;place-items:center;padding:32px}.login-card{width:min(390px,100%)}.login-mark{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#d58f99,#d31730);color:#5c131d;display:grid;place-items:center;font-size:23px;font-weight:900;margin-bottom:32px;box-shadow:0 8px 18px #d117302e}.login-eyebrow{font-size:10px;font-weight:800;letter-spacing:2px;color:var(--t11)}.login-card h2{font-size:28px;letter-spacing:-.8px;margin:8px 0}.login-sub{color:var(--t29);font-size:13px;margin:0 0 28px}.login-card .field{margin-bottom:17px}.login-card .field label{color:var(--t30)}.login-card .field input{padding:13px 14px;border-color:var(--t31);background:var(--t1);font-size:13px}.login-submit{width:100%;padding:13px;margin-top:5px}.login-note{margin-top:24px;padding:13px;border-radius:9px;background:var(--t20);color:var(--t32);font-size:11px;line-height:1.8}.login-error{color:var(--t33);font-size:12px;margin-top:10px;min-height:16px}.avatar{border:0;cursor:pointer}@media(max-width:760px){.login-screen{grid-template-columns:1fr}.login-art{min-height:245px;padding:22px 25px}.art-copy{margin:35px 0 12px}.art-copy h1{font-size:38px}.art-copy p{font-size:12px;max-width:280px}.art-orbit{width:150px;height:150px;font-size:55px;right:20px;bottom:-35px}.login-foot{display:none}.login-panel{padding:34px 24px}.login-mark{margin-bottom:22px}}
+:root{color-scheme:light;--t0:#faf7f7;--t1:#ffffff;--t2:#1f1416;--t3:#7d6b6e;--t4:#f0e6e7;--t5:#c8102e;--t6:#fdf0f2;--t7:#167a5b;--t8:#c8102e;--t9:#b08a90;--t10:#fbf5f5;--t11:#b00e29;--t12:#5c1a24;--t13:#fdecee;--t14:#f2cfd4;--t15:#fffafa;--t16:#9c8387;--t17:#f7eeef;--t18:#eaf7f1;--t19:#16815f;--t20:#fbf5f5;--t21:#80656a;--t22:#f0e2bd;--t23:#fff9eb;--t24:#7a2532;--t25:#8a4b55;--t26:#f1cbd0;--t27:#fff7f7;--t28:#fffbfb;--t29:#86707a;--t30:#4a2b30;--t31:#efdfe1;--t32:#7d6469;--t33:#c34252}
+:root[data-mode=dark]{color-scheme:dark;--t0:#120c0d;--t1:#1c1415;--t2:#f6eced;--t3:#b7a3a6;--t4:#362628;--t5:#ff5a6e;--t6:#33191e;--t7:#caf6ea;--t8:#ff8a96;--t9:#c9a9ae;--t10:#140d0e;--t11:#ff8a98;--t12:#f6eced;--t13:#3a1d22;--t14:#4a2a2f;--t15:#24191a;--t16:#c4b0b3;--t17:#342527;--t18:#2a3c34;--t19:#cbf6e8;--t20:#140d0e;--t21:#c4b0b3;--t22:#4b4534;--t23:#1b1913;--t24:#f0dfe1;--t25:#c4b0b3;--t26:#4b3437;--t27:#1b1313;--t28:#181112;--t29:#bfaaad;--t30:#eadde0;--t31:#3d2a2d;--t32:#bfaaad;--t33:#dd939c}
+:root[data-mode=dark] :is(input,select,textarea){background:var(--card);color:var(--ink)}
+.themebtn{position:static}.login-theme{position:fixed;top:12px;right:12px;z-index:4}
+/* ---- v2 design ---- */
+body{font-size:14px}
+.panel,.stat,.report,.company{border-radius:16px}
+.btn{border-radius:10px}
+.navtitle{padding-top:16px}
+.wrap{width:100%;margin:0 auto}
+.hero{border-radius:20px;padding:20px;color:#fff;background:linear-gradient(135deg,#480f17,#af1328);margin-bottom:14px}
+.hero small{opacity:.75;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.hero .big{font-size:32px;font-weight:800;letter-spacing:-1px;margin:4px 0 14px;font-variant-numeric:tabular-nums}
+.hero .split{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.hero .split div{background:#ffffff14;border-radius:12px;padding:10px;min-width:0}
+.hero .split b{display:block;font-size:15px;overflow-wrap:anywhere}
+.actiongrid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:15px}
+.actiongrid button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 6px;color:var(--ink);font-weight:700;font-size:12px}
+.actiongrid button i{display:grid;place-items:center;width:36px;height:36px;margin:0 auto 7px;border-radius:12px;background:var(--blue2);color:var(--blue);font-style:normal;font-size:17px}
+.chart{display:flex;gap:8px;align-items:flex-end;height:150px}
+.chart .m{flex:1;text-align:center;font-size:10px;color:var(--muted);min-width:0}
+.chart .bars{height:125px;display:flex;gap:3px;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--line);margin-bottom:5px}
+.chart .bars span{width:38%;max-width:18px;border-radius:5px 5px 0 0}
+.in{background:#cc172f}.out{background:#d69a45}
+.legend{display:flex;gap:14px;font-size:11px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.lrow{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;font-size:13px}
+.lrow small{display:block;color:var(--muted);font-size:11px}
+.lrow b{white-space:nowrap}
+.pickbox{position:relative}
+.pickbox input{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--card);color:var(--ink);font-size:16px}
+.pickbox .list{display:none;position:absolute;z-index:9;left:0;right:0;top:100%;max-height:220px;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 30px #0004}
+.pickbox.open .list{display:block}
+.pickbox .list button{display:flex;justify-content:space-between;gap:8px;width:100%;padding:11px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;font-size:13px}
+.pickbox .list button.on,.pickbox .list button:hover{background:var(--blue2)}
+.voucher-lines .pickbox{min-width:190px}
+.voucher-lines{overflow:visible}
+.menubtn,.tabbar,.scrim{display:none}
+.keys{font-size:11px;color:var(--muted);margin:0 0 15px}
+.keys kbd{border:1px solid var(--line);border-radius:5px;padding:1px 5px;background:var(--card)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}
+.filters label{font-size:11px;color:var(--muted);display:grid;gap:4px}
+.sectionrow td{font-weight:800;background:var(--blue2)}
+@media(hover:none){.keys{display:none}}
+@media(max-width:700px){
+ html,body{overflow-x:clip}
+ .sidebar{position:fixed;top:0;bottom:0;left:0;width:270px;z-index:12;overflow-y:auto;padding:16px 12px;transform:translateX(-105%);transition:transform .2s;display:flex}
+ body.menu .sidebar{transform:none}
+ body.menu .scrim{display:block;position:fixed;inset:0;background:#0007;z-index:11}
+ .nav{display:grid;overflow:visible}.navtitle{display:block}
+ .menubtn{display:inline-block}
+ .top{position:sticky;top:0;z-index:4}
+ .crumb{flex:1}.topright{width:100%}.topright .selectco{flex:1;max-width:none}
+ .wrap{padding:16px 12px 96px}
+ .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+ .tabbar button{border:0;background:none;color:var(--muted);font-size:11px;min-height:46px}
+ .tabbar button i{display:block;font-style:normal;font-size:18px;color:var(--blue)}
+ .hero .big{font-size:27px}.hero .split{grid-template-columns:1fr 1fr}
+ .actiongrid{grid-template-columns:repeat(3,1fr)}
+ .voucher-lines{border:0}.voucher-lines table{min-width:0;white-space:normal}
+ .voucher-lines thead{display:none}
+ .voucher-lines tr{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+ .voucher-lines td{border:0;padding:7px}
+ .voucher-lines td:first-child{grid-column:1/-1}
+ .voucher-lines td:nth-child(2)::before{content:'Debit ₹';display:block;font-size:11px}
+ .voucher-lines td:nth-child(3)::before{content:'Credit ₹';display:block;font-size:11px}
+ .voucher-lines input{font-size:16px}
+}
+.expcheck{display:flex!important;align-items:center;gap:6px!important;align-self:end;padding:9px 0}
+.expchart{display:flex;gap:4px;overflow-x:auto;margin-bottom:8px}
+.expchart>div{flex:1;min-width:14px;text-align:center;font-size:9px;color:var(--muted)}
+.expchart .col{height:120px;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--line);margin-bottom:4px}
+.expchart span{width:100%;max-width:22px;border-radius:4px 4px 0 0}
+.expday{border-bottom:1px solid var(--line)}
+.expday summary{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px 0;cursor:pointer;list-style:none;font-weight:700}
+.expday summary small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+.expday .rline{padding-left:10px}
+.exphead{margin-bottom:12px}.exphead .track{height:7px;border-radius:5px;background:var(--blue2);margin-top:5px}.exphead .track i{display:block;height:100%;border-radius:5px;background:#c8102e}
+@media print{.tabbar,.scrim{display:none!important}}
+
+/* ---- red & white premium ---- */
+:root{--nav:#ffffff;--nav2:#fdf0f2;--gold:#c8102e;--shadow:0 1px 2px #3a0a1208,0 10px 30px #7a0c1e0d}
+:root[data-mode=dark]{--nav:#170f10;--shadow:0 10px 30px #0006}
+.sidebar{background:var(--nav);color:var(--ink);border-right:1px solid var(--line)}
+.brand{color:var(--ink)}
+.brandmark,.login-mark{background:linear-gradient(140deg,#e11d3c,#8f0a21);color:#fff}
+.navtitle{color:var(--muted)}
+.nav button{color:var(--muted);font-weight:600;border-left:0}
+.nav button:hover{background:var(--blue2);color:var(--blue);border-left:0}
+.nav button.active{background:linear-gradient(135deg,#d9143a,#9e0b24);color:#fff;border-left:0;box-shadow:0 8px 18px #c8102e33}
+.sidefoot{border-color:var(--line);color:var(--muted)}
+.btn.primary,.btn.gold{background:linear-gradient(135deg,#d9143a,#9e0b24);border-color:#b00e29;color:#fff;box-shadow:0 6px 16px #c8102e30}
+.hero{background:radial-gradient(circle at 92% -10%,#ffffff2e 0 90px,transparent 91px),linear-gradient(135deg,#e11d3c 0%,#a50d27 55%,#6d0718 100%);box-shadow:0 16px 34px #a50d2740;padding:24px}
+.hero .split div{background:#ffffff1c;border:1px solid #ffffff26}
+.panel,.stat,.report,.company,.actiongrid button{border-radius:18px;box-shadow:var(--shadow)}
+.panelhead h3{font-weight:800;letter-spacing:-.2px}
+.actiongrid button i{background:var(--blue2);color:var(--blue)}
+.actiongrid button:hover{border-color:var(--blue)}
+.in{background:#c8102e}.out{background:#c4b5b7}
+:root[data-mode=dark] .out{background:#6b5a5d}
+th{background:var(--blue2);color:var(--muted)}
+input:focus,select:focus,textarea:focus{outline:2px solid #c8102e55;border-color:#c8102e}
+.tabbar{box-shadow:0 -8px 24px #7a0c1e12}
+</style></head>
+<body>
+<div id="loginScreen" class="login-screen">
+ <button type="button" class="btn small themebtn login-theme" onclick="toggleTheme()"></button>
+ <div class="login-art"><div class="login-brand"><span class="brandmark">L</span> LedgerPro</div><div class="art-copy"><div class="gold-line"></div><h1>Clarity in every<br>account.</h1><p>A smarter workspace for managing your companies, books and financial decisions.</p><div class="art-orbit">₹</div></div><div class="login-foot">MULTI-COMPANY ACCOUNTING SUITE</div></div>
+ <div class="login-panel"><form class="login-card" id="loginForm" onsubmit="login(event);return false;"><div class="login-mark">L</div><div class="login-eyebrow">WELCOME BACK</div><h2>Sign in to LedgerPro</h2><p class="login-sub">Sign in with your registered email and password.</p><div class="field"><label>Email address</label><input id="loginUser" type="email" autocomplete="username" inputmode="email" required placeholder="admin@ledgerpro.com"></div><div class="field"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" required placeholder="Enter password"></div><button type="submit" class="btn primary login-submit">Sign in securely</button><div id="loginError" class="login-error"></div><div class="login-note">Demo email: <b>admin@ledgerpro.com</b><br>Demo password: <b>LedgerPro@123</b><br><button type="button" class="btn small" onclick="document.getElementById('loginUser').value='admin@ledgerpro.com';document.getElementById('loginPass').value='LedgerPro@123';document.getElementById('loginError').textContent=''">Fill demo login</button><br>Demo sign-in is stored on this browser only. Production use needs secure server-side authentication.</div></form></div>
+</div>
+<div class="layout" id="appLayout" style="display:none">
+<aside class="sidebar">
+ <div class="brand"><span class="brandmark">L</span> LedgerPro</div>
+ <div class="navtitle">Main menu</div>
+ <nav class="nav" id="nav">
+  <button data-page="dashboard" class="active"><span class="ic">▦</span>Dashboard</button>
+  <div class="navtitle">Entry</div>
+  <button data-page="vouchers"><span class="ic">⇄</span>Voucher Entry</button>
+  <button data-page="sales"><span class="ic">↗</span>Sales Entry</button>
+  <button data-page="purchase"><span class="ic">↙</span>Purchase Entry</button>
+  <button data-page="gstentry"><span class="ic">%</span>GST Entry</button>
+  <div class="navtitle">Books</div>
+  <button data-page="cashbook"><span class="ic">₹</span>Cash / Bank Book</button>
+  <button data-page="expense"><span class="ic">◔</span>Expense Analysis</button>
+  <button data-page="daybook"><span class="ic">☷</span>Day Book</button>
+  <button data-page="ledgerreport"><span class="ic">▥</span>Ledger Statement</button>
+  <button data-page="balances"><span class="ic">₹</span>Ledger Balances</button>
+  <button data-page="salesregister"><span class="ic">▤</span>Sales Register</button>
+  <button data-page="purchaseregister"><span class="ic">▤</span>Purchase Register</button>
+  <button data-page="receivable"><span class="ic">₹</span>Bills Receivable</button>
+  <button data-page="payable"><span class="ic">₹</span>Bills Payable</button>
+  <button data-page="stock"><span class="ic">▤</span>Stock Summary</button>
+  <div class="navtitle">Final reports</div>
+  <button data-page="trial"><span class="ic">⊞</span>Trial Balance</button>
+  <button data-page="pnl"><span class="ic">◒</span>Profit &amp; Loss</button>
+  <button data-page="balance"><span class="ic">▧</span>Balance Sheet</button>
+  <div class="navtitle">Masters</div>
+  <button data-page="masters"><span class="ic">▤</span>Account Masters</button>
+  <button data-page="products"><span class="ic">▣</span>Product / Stock Master</button>
+  <button data-page="gst"><span class="ic">%</span>GST Masters</button>
+  <button data-page="companies"><span class="ic">▣</span>Company Management</button>
+  <button data-page="settings"><span class="ic">⚙</span>Settings</button>
+ </nav>
+ <div class="sidefoot">LEDGERPRO · ACCOUNTING SUITE<br><span style="opacity:.65">Modern accounting workspace</span></div>
+</aside>
+<main class="main">
+<header class="top"><div class="crumb">LedgerPro&nbsp; / &nbsp;<b id="crumb">Dashboard</b></div><div class="topright"><select class="selectco" id="companySelect" aria-label="Current company"></select><span class="fy" id="fy"></span><span id="sync" class="hint" role="status"></span><button class="btn small themebtn" onclick="toggleTheme()"></button><button class="avatar" onclick="logout()" title="Log out">A</button></div></header>
+<div class="wrap" id="view"></div>
+</main></div>
+<div class="modalback" id="backdrop"><div class="modal" id="modal"></div></div>
+<script>
+const STORE='ledgerpro_miracle_v2';
+const seed={companies:[{id:'co1',name:'Prince Jod',address:'',gstin:'',pan:'',fy:'2026-2027',financialYears:['2026-2027']}],active:'co1',ledgers:[
+{id:'a1',company:'co1',name:'Cash',group:'Cash-in-Hand',opening:0,side:'Dr'},
+{id:'a2',company:'co1',name:'Bank Account',group:'Bank Accounts',opening:0,side:'Dr'},
+{id:'a3',company:'co1',name:'Capital Account',group:'Capital',opening:0,side:'Cr'},
+{id:'a4',company:'co1',name:'Sales Account',group:'Sales Accounts',opening:0,side:'Cr'},
+{id:'a5',company:'co1',name:'Purchase Account',group:'Purchase Accounts',opening:0,side:'Dr'},
+{id:'a6',company:'co1',name:'Sundry Debtors',group:'Current Assets',opening:0,side:'Dr'},
+{id:'a7',company:'co1',name:'Sundry Creditors',group:'Current Liabilities',opening:0,side:'Cr'}],vouchers:[]};
+// Safe storage: some Android file viewers block browser storage.
+let storageOK=true;
+function safeStore(kind){const mem={};let real=null;try{real=window[kind];real.setItem('__t','1');real.removeItem('__t')}catch(_){try{real.getItem('__t')}catch(e){real=null}if(kind==='localStorage')storageOK=false}
+ return{getItem:k=>{if(k in mem)return mem[k];try{return real?real.getItem(k):null}catch(_){return null}},setItem:(k,v)=>{try{if(!real)throw 0;real.setItem(k,v);delete mem[k]}catch(_){mem[k]=String(v);if(kind==='localStorage')storageOK=false}},removeItem:k=>{delete mem[k];try{real&&real.removeItem(k)}catch(_){}}}}
+const LS=safeStore('localStorage'),SS=safeStore('sessionStorage');
+function normaliseData(d){if(!d||!Array.isArray(d.companies))return null;['ledgers','vouchers'].forEach(k=>{if(!Array.isArray(d[k]))d[k]=[]});d.vouchers.forEach(v=>{v.lines=v.lines||[]});return d}
+function loadData(){const raw=LS.getItem(STORE);if(!raw)return seed;
+ try{const d=normaliseData(JSON.parse(raw));if(d)return d}catch(_){}
+ LS.setItem(STORE+'_damaged_copy',raw);
+ try{const d=normaliseData(JSON.parse(LS.getItem(STORE+'_safety_backup')).data);if(d)return d}catch(_){}
+ return seed}
+let db=loadData(), page='dashboard';
+db.gstRates=db.gstRates||[{id:'g0',name:'GST 0%',rate:0},{id:'g5',name:'GST 5%',rate:5},{id:'g12',name:'GST 12%',rate:12},{id:'g18',name:'GST 18%',rate:18},{id:'g28',name:'GST 28%',rate:28}];
+db.hsnMasters=db.hsnMasters||[]; db.gstSettings=db.gstSettings||{}; db.products=db.products||[]; db.stockMoves=db.stockMoves||[]; db.purchaseInvoices=db.purchaseInvoices||[]; db.salesInvoices=db.salesInvoices||[]; [...db.purchaseInvoices,...db.salesInvoices].forEach(x=>{if(x.paid===undefined)x.paid=x.mode==='Credit'?0:Number(x.total||0);x.payments=x.payments||[]});
+
+const groups=['Capital','Reserves & Surplus','Loans (Liability)','Current Liabilities','Fixed Assets','Investments','Current Assets','Bank Accounts','Cash-in-Hand','Sundry Debtors','Sundry Creditors','Sales Accounts','Purchase Accounts','Direct Income','Indirect Income','Direct Expenses','Indirect Expenses','Advertisement','Courier','Service','GST','Duties & Taxes'];
+const types=['Payment','Receipt','Contra','Journal','Sales','Purchase','Credit Note','Debit Note'];
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const id=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36);
+const co=()=>db.companies.find(c=>c.id===db.active);
+const ledgers=()=>db.ledgers.filter(l=>l.company===db.active);
+const vouchers=()=>db.vouchers.filter(v=>v.company===db.active);
+const fmt=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const datefmt=d=>d?new Date(d+'T00:00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}):'—';
+function save(){LS.setItem(STORE,JSON.stringify(db));LS.setItem(STORE+'_safety_backup',JSON.stringify({savedAt:new Date().toISOString(),data:db}));LS.setItem(STORE+'_dirty',String(Date.now()));schedulePush()}
+function nav(p){page=p;document.querySelectorAll('#nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render()}
+$('#nav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)nav(b.dataset.page)});
+$('#companySelect').addEventListener('change',e=>{db.active=e.target.value;save();render()});
+function normaliseFY(value){let m=String(value||'').trim().match(/^(\d{4})\s*[-–/]\s*(\d{4}|\d{2})$/);if(!m)return '';let a=Number(m[1]),b=Number(m[2]);if(String(m[2]).length===2)b=Math.floor(a/100)*100+b;if(b!==a+1)return '';return a+'-'+b}
+function fyList(company){if(!company)return [];if(!Array.isArray(company.financialYears)||!company.financialYears.length){let old=normaliseFY(company.fy)||'2026-2027';company.financialYears=[old];company.fy=old;}return company.financialYears}
+function fyLabel(value){return normaliseFY(value)||String(value||'')}
+function updateTop(){let s=$('#companySelect');s.innerHTML=db.companies.map(c=>`<option value="${c.id}" ${c.id===db.active?'selected':''}>${esc(c.name)}</option>`).join('');s.disabled=!db.companies.length;let c=co();if(c){fyList(c);$('#fy').textContent='FY '+fyLabel(c.fy)}else $('#fy').textContent=''}
+function heading(k,t,d,buttons=''){return `<div class="heading"><div><div class="kicker">${k}</div><h1>${t}</h1><p>${d}</p></div><div class="actions">${buttons}</div></div>`}
+function button(t,fn,primary=true){if(fn==='window.print()'&&window.claude)return '';return `<button class="btn ${primary?'primary':''}" onclick="${fn}">${t}</button>`}
+function totalFor(type){return vouchers().filter(v=>v.type===type).reduce((s,v)=>s+v.total,0)}
+function balanceOf(lid){const l=ledgers().find(x=>x.id===lid);let n=l?(l.side==='Dr'?1:-1)*Number(l.opening||0):0;vouchers().forEach(v=>v.lines.forEach(x=>{if(x.ledgerId===lid)n+=Number(x.dr||0)-Number(x.cr||0)}));return Math.round(n*100)/100}
+const fmtBal=n=>fmt(Math.abs(n))+(Math.abs(n)<.005?'':n>0?' Dr':' Cr');
+function showEntryBalances(lines,title='Entry save ho gayi'){const ids=[...new Set(lines.map(x=>x.ledgerId))];openModal(`<h2>${title}</h2><p class="desc">Current balance</p>${ids.map(k=>`<div class="rline" style="font-size:14px"><span>${esc(ledgers().find(l=>l.id===k)?.name)}</span><b>${fmtBal(balanceOf(k))}</b></div>`).join('')}<div class="modalfoot"><button class="btn" onclick="closeModal();nav('balances')">Sabhi ledger balance</button><button class="btn primary" onclick="closeModal()">OK</button></div>`)}
+function balancesPage(){const rows=ledgers().map(l=>({l,n:balanceOf(l.id)})).sort((a,b)=>a.l.name.localeCompare(b.l.name));const dr=rows.reduce((t,r)=>t+Math.max(r.n,0),0),cr=rows.reduce((t,r)=>t+Math.max(-r.n,0),0);
+return heading('ACCOUNTS','Ledger Balances','Sabhi ledger ka current balance. Statement ke liye naam dabayein.',button('Print',"window.print()",false))+
+`<section class="panel"><div class="toolbar"><input class="search" id="balSearch" placeholder="Party / ledger search..." oninput="filterBalances()"></div><div class="tablewrap" id="balTable"><table style="white-space:normal"><thead><tr><th>Ledger</th><th class="right">Debit</th><th class="right">Credit</th></tr></thead><tbody>${rows.map(r=>`<tr><td><button class="btn small" style="text-align:left" onclick="openStatement('${r.l.id}')">${esc(r.l.name)}</button><br><small class="muted">${esc(r.l.group)}</small></td><td class="right">${r.n>0?fmt(r.n):r.n<0?'':fmt(0)}</td><td class="right">${r.n<0?fmt(-r.n):''}</td></tr>`).join('')}</tbody><tfoot><tr><td><b>Total</b></td><td class="right"><b>${fmt(dr)}</b></td><td class="right"><b>${fmt(cr)}</b></td></tr></tfoot></table></div></section>`}
+function filterBalances(){const q=$('#balSearch').value.toLowerCase();document.querySelectorAll('#balTable tbody tr').forEach(r=>r.style.display=r.innerText.toLowerCase().includes(q)?'':'none')}
+function openStatement(k){nav('ledgerreport');$('#ledgerPick').value=k;showLedger()}
+let editingId=null;
+function linkedEntry(v){for(const [kind,list] of [['Sales',db.salesInvoices],['Purchase',db.purchaseInvoices]]){const word=kind==='Sales'?'Receipt':'Payment';for(const inv of list){if(inv.company!==v.company)continue;if(v.type===kind&&v.no===inv.no&&v.narration===`${kind} invoice ${inv.no} - ${inv.party}`)return{kind,inv,invoice:true};if(v.type===word&&String(v.narration).startsWith(`${word} against ${inv.no} - ${inv.party}`))return{kind,inv,invoice:false}}}return null}
+function editVoucher(k){const v=vouchers().find(x=>x.id===k);if(!v)return;if(v.gst||linkedEntry(v)){toast('Ye entry GST / invoice / bill se bani hai. Ise Delete karke dobara entry karein.');return}
+ if(cashSide(v)){openCashEntry(v.type,v);return}
+ openVoucher(v.type,true);editingId=k;$('#modal h2').textContent='Edit Voucher';const form=$('#voucherForm');while(voucherIdx().length<v.lines.length)addVoucherLine();
+ form.date.value=v.date;$('#vNo').value=v.no;form.narration.value=v.narration||'';v.lines.forEach((x,i)=>{form['ledger'+i].value=x.ledgerId;form['dr'+i].value=x.dr;form['cr'+i].value=x.cr});calcVoucher()}
+async function deleteVoucher(k){const v=vouchers().find(x=>x.id===k);if(!v)return;const link=linkedEntry(v);
+ if(link&&link.invoice&&(link.inv.payments||[]).length){toast('Is bill par receipt/payment entry hai. Pehle wo delete karein.');return}
+ const extra=link?(link.invoice?' Iska invoice aur stock entry bhi delete hogi.':' Bill ka balance wapas pending ho jayega.'):'';
+ if(!await ask(`Voucher ${v.no} (${fmt(v.total)}) delete karein?${extra}`))return;
+ if(link){const inv=link.inv;if(link.invoice){const key=link.kind==='Sales'?'salesInvoices':'purchaseInvoices';db[key]=db[key].filter(x=>x!==inv);db.stockMoves=db.stockMoves.filter(m=>!(m.company===v.company&&m.type===link.kind&&m.ref===inv.no))}
+  else{inv.paid=Math.max(0,Number(inv.paid||0)-v.total);const i=(inv.payments||[]).findIndex(p=>p.date===v.date&&p.amount===v.total);if(i>-1)inv.payments.splice(i,1)}}
+ db.vouchers=db.vouchers.filter(x=>x!==v);save();render();showEntryBalances(v.lines,'Entry delete ho gayi')}
+function voucherTable(list){if(!list.length)return '<div class="empty">No vouchers entered yet. Start with Voucher Entry.</div>';return `<div class="tablewrap"><table><thead><tr><th>Vch. No.</th><th>Date</th><th>Type</th><th>Particulars</th><th class="right">Debit</th><th class="right">Credit</th><th>Action</th></tr></thead><tbody>${list.map(v=>`<tr><td>${esc(v.no)}</td><td>${datefmt(v.date)}</td><td><span class="pill gray">${esc(v.type)}</span></td><td>${esc(v.narration||v.lines.map(x=>x.ledger).join(', '))}</td><td class="right">${fmt(v.debit)}</td><td class="right">${fmt(v.credit)}</td><td><button class="btn small" onclick="editVoucher('${v.id}')">Edit</button> <button class="btn small danger" onclick="deleteVoucher('${v.id}')">Delete</button></td></tr>`).join('')}</tbody></table></div>`}
+function companies(){return heading('ADMINISTRATION','Company Management','Create separate accounting books for each business.',button('+ Add Company',"openCompany()"))+
+`<div class="companies">${db.companies.map(c=>`<article class="company"><div class="coicon">${esc(c.name[0].toUpperCase())}</div><h3>${esc(c.name)}</h3><p>${esc(c.address||'Address not entered')}</p><p style="margin-top:5px">GSTIN: ${esc(c.gstin||'Not entered')} · FY ${esc(c.fyStart&&c.fyEnd?c.fyStart+' to '+c.fyEnd:c.fy)}</p><div class="companyfoot"><span class="pill ${c.id===db.active?'':'gray'}">${c.id===db.active?'Active':'Separate books'}</span><div class="actions"><button class="btn small" onclick="switchCo('${c.id}')">${c.id===db.active?'Selected':'Open books'}</button><button class="btn small" onclick="deleteCompany('${c.id}')">Delete</button></div></div></article>`).join('')}</div>`}
+function masters(){let ls=ledgers();return heading('MASTERS','Account Masters','Create and manage ledgers for '+esc(co().name)+'.',button('+ Create Ledger',"openLedger()"))+
+`<section class="panel"><div class="toolbar"><input class="search" id="ledgerSearch" placeholder="Search ledger name..." oninput="searchRows('ledgerTable','ledgerSearch')"><select class="filter" id="groupFilter" onchange="filterGroup()"><option value="">All groups</option>${groups.map(g=>`<option>${g}</option>`).join('')}</select></div><div id="ledgerTable" class="tablewrap">${ls.length?`<table><thead><tr><th>Ledger name</th><th>Under group</th><th>Opening balance</th><th>Dr / Cr</th><th>Current balance</th><th>Action</th></tr></thead><tbody>${ls.map(l=>`<tr><td><b>${esc(l.name)}</b></td><td>${esc(l.group)}</td><td class="right">${fmt(l.opening)}</td><td>${esc(l.side)}</td><td class="right"><b>${fmtBal(balanceOf(l.id))}</b></td><td><button class="btn small" onclick="editLedger('${l.id}')">Edit</button> <button class="btn small" onclick="deleteLedger('${l.id}')">Delete</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">No ledgers created.</div>'}</div></section>`}
+function vouchersPage(){return heading('TRANSACTIONS','Voucher Entry','Enter balanced debit and credit transactions.',button('+ New Voucher',"openVoucher()"))+
+`<section class="panel"><div class="toolbar"><input class="search" id="voucherSearch" placeholder="Search voucher..." oninput="searchRows('voucherTable','voucherSearch')"><select class="filter" id="typeFilter" onchange="filterVType()"><option value="">All voucher types</option>${types.map(t=>`<option>${t}</option>`).join('')}</select></div><div id="voucherTable">${voucherTable([...vouchers()].sort((a,b)=>b.date.localeCompare(a.date)))}</div></section>`}
+function daybook(){return heading('BOOKS','Day Book','All voucher entries recorded for the selected company.',button('Print',"window.print()",false))+
+`<section class="panel"><div class="toolbar"><label class="muted" style="font-size:11px">From <input type="date" id="fromDate" class="filter"></label><label class="muted" style="font-size:11px">To <input type="date" id="toDate" class="filter"></label><button class="btn" onclick="filterDay()">Apply</button></div><div id="dayTable">${voucherTable([...vouchers()].sort((a,b)=>a.date.localeCompare(b.date)))}</div></section>`}
+function searchRows(table,input){let q=$('#'+input).value.toLowerCase();document.querySelectorAll('#'+table+' tbody tr').forEach(r=>r.style.display=r.innerText.toLowerCase().includes(q)?'':'none')}
+function filterGroup(){let g=$('#groupFilter').value;document.querySelectorAll('#ledgerTable tbody tr').forEach(r=>r.style.display=!g||r.cells[1].innerText===g?'':'none')}
+function filterVType(){let t=$('#typeFilter').value;document.querySelectorAll('#voucherTable tbody tr').forEach(r=>r.style.display=!t||r.cells[2].innerText===t?'':'none')}
+function filterDay(){let a=$('#fromDate').value,b=$('#toDate').value;let arr=vouchers().filter(v=>(!a||v.date>=a)&&(!b||v.date<=b)).sort((x,y)=>x.date.localeCompare(y.date));$('#dayTable').innerHTML=voucherTable(arr)}
+function totals(){let dr=0,cr=0;ledgers().forEach(l=>{if(l.side==='Dr')dr+=l.opening;else cr+=l.opening});vouchers().forEach(v=>{dr+=v.debit;cr+=v.credit});return {dr,cr}}
+function trialPage(){let t=trial();return heading('FINANCIAL REPORTS','Trial Balance','Ledger-wise debit and credit balances.',button('Print',"window.print()",false))+
+`<section class="panel"><div class="panelhead"><h3>${esc(co().name)} · Trial Balance</h3><span class="muted">FY ${esc(co().fy)}</span></div><div class="tablewrap"><table><thead><tr><th>Particulars</th><th class="right">Debit (₹)</th><th class="right">Credit (₹)</th></tr></thead><tbody>${t.rows.map(x=>`<tr><td>${esc(x.name)}</td><td class="right">${x.dr?fmt(x.dr):'—'}</td><td class="right">${x.cr?fmt(x.cr):'—'}</td></tr>`).join('')}<tr><td><b>Total</b></td><td class="right"><b>${fmt(t.dr)}</b></td><td class="right"><b>${fmt(t.cr)}</b></td></tr></tbody></table></div><p class="${Math.abs(t.dr-t.cr)<.005?'balanced':'unbalanced'}" style="font-size:11px;margin:14px 0 0">${Math.abs(t.dr-t.cr)<.005?'Debits and credits are balanced.':'Difference: '+fmt(Math.abs(t.dr-t.cr))+' · Review opening balances and voucher entries.'}</p></section>`}
+function settings(){let c=co(),years=fyList(c);return heading('PREFERENCES','Settings','Manage financial years and local data controls.',button('Export backup',"backup()"))+
+`<section class="panel"><div class="panelhead"><h3>Financial Year Management</h3><span class="pill gray">${esc(c?.name||'No company')}</span></div><p class="muted" style="font-size:11px">Type the financial year manually, for example 2026-2027. Add as many years as required, then select the active year for this company. Adding a year will not change the active year automatically.</p><form onsubmit="addFinancialYear(event)"><div class="formgrid"><div class="field"><label>Financial year *</label><input name="financialYear" required inputmode="numeric" placeholder="2027-2028" pattern="[0-9]{4}[-–/][0-9]{2,4}" title="Enter format like 2026-2027"></div><div class="field"><label>Active financial year</label><select name="activeFY" onchange="setFinancialYear(this.value)">${years.map(y=>`<option value="${esc(y)}" ${y===c.fy?'selected':''}>${esc(fyLabel(y))}</option>`).join('')}</select></div></div><button class="btn primary" type="submit">+ Add Financial Year</button></form><div class="tablewrap" style="margin-top:14px"><table><thead><tr><th>Financial Year</th><th>Status</th><th>Action</th></tr></thead><tbody>${years.map(y=>`<tr><td><b>FY ${esc(fyLabel(y))}</b></td><td>${y===c.fy?'<span class="pill">Active</span>':'<span class="pill gray">Available</span>'}</td><td>${y===c.fy?'<span class="muted">Current</span>':`<button class="btn small" onclick="setFinancialYear('${esc(y)}')">Set Active</button> <button class="btn small danger" onclick="deleteFinancialYear('${esc(y)}')">Delete</button>`}</td></tr>`).join('')}</tbody></table></div></section>
+<section class="panel"><h3 style="margin:0 0 9px;font-size:14px">Data and backup</h3><p class="muted" style="font-size:11px">Download a complete JSON backup and keep it somewhere safe (Google Drive, OneDrive or your computer). Use Restore to import that file on another device. A safety copy is also kept in this browser after each save, but it does not sync between devices.</p><div class="actions" style="margin-top:14px"><button class="btn primary" onclick="backup()">Download backup</button><label class="btn">Restore backup<input type="file" hidden onchange="restore(event)"></label><button class="btn" onclick="restoreLocalBackup()">Restore browser safety copy</button></div></section>
+<div class="notice">Production deployment still needs secure server-side login, database backups, audit trail, GST compliance and reviewed accounting logic. Browser-only data is not suitable as the sole record of statutory books.</div>`}
+function addFinancialYear(e){e.preventDefault();let f=new FormData(e.target),value=normaliseFY(f.get('financialYear'));if(!value){alert('Enter a valid consecutive financial year, such as 2026-2027.');return}let c=co(),years=fyList(c);if(years.includes(value)){alert('This financial year is already added.');return}years.push(value);years.sort((a,b)=>Number(a.slice(0,4))-Number(b.slice(0,4)));c.financialYears=years;save();render()}
+function setFinancialYear(value){let c=co(),v=normaliseFY(value);if(!c||!v||!fyList(c).includes(v))return;c.fy=v;save();render()}
+async function deleteFinancialYear(value){let c=co(),v=normaliseFY(value);if(!c)return;let years=fyList(c);if(!years.includes(v))return;if(years.length===1){alert('At least one financial year must remain for this company.');return}if(!(await ask('Delete financial year '+v+' from '+c.name+'?')))return;c.financialYears=years.filter(y=>y!==v);if(c.fy===v)c.fy=c.financialYears[0];save();render()}
+function gstPage(){let gs=db.gstSettings[db.active]||{};return heading('TAX CONFIGURATION','GST Masters','Configure GST registration, tax rates, HSN/SAC codes and tax ledgers for '+esc(co().name)+'.',button('+ Add GST Rate',"openGstRate()"))+
+`<section class="panel"><div class="panelhead"><h3>Company GST setup</h3><span class="pill gray">Company-specific</span></div><form onsubmit="saveGstSettings(event)"><div class="formgrid"><div class="field"><label>GST registration type</label><select name="regType"><option ${gs.regType==='Regular'?'selected':''}>Regular</option><option ${gs.regType==='Composition'?'selected':''}>Composition</option><option ${gs.regType==='Unregistered'?'selected':''}>Unregistered</option><option ${gs.regType==='SEZ'?'selected':''}>SEZ</option></select></div><div class="field"><label>GSTIN</label><input name="gstin" maxlength="15" value="${esc(gs.gstin||co().gstin||'')}" placeholder="15-character GSTIN"></div><div class="field"><label>State</label><input name="state" value="${esc(gs.state||'Gujarat')}" placeholder="e.g. Gujarat"></div><div class="field"><label>State code</label><input name="stateCode" maxlength="2" value="${esc(gs.stateCode||'24')}" placeholder="e.g. 24"></div><div class="field"><label>Default tax treatment</label><select name="treatment"><option ${gs.treatment==='Regular taxable'?'selected':''}>Regular taxable</option><option ${gs.treatment==='Exempt'?'selected':''}>Exempt</option><option ${gs.treatment==='Nil rated'?'selected':''}>Nil rated</option><option ${gs.treatment==='Non-GST'?'selected':''}>Non-GST</option></select></div><div class="field"><label>Default place of supply</label><input name="place" value="${esc(gs.place||'Gujarat')}" placeholder="State"></div></div><button class="btn primary">Save GST Setup</button></form></section>
+<div class="cols"><section class="panel"><div class="panelhead"><h3>GST tax rate master</h3><button class="btn small" onclick="openGstRate()">+ Add rate</button></div><div class="tablewrap"><table><thead><tr><th>Tax name</th><th class="right">Rate</th><th>Action</th></tr></thead><tbody>${db.gstRates.map(r=>`<tr><td>${esc(r.name)}</td><td class="right">${Number(r.rate)}%</td><td><button class="btn small" onclick="deleteGstRate('${r.id}')">Delete</button></td></tr>`).join('')}</tbody></table></div></section>
+<section class="panel"><div class="panelhead"><h3>HSN / SAC master</h3><button class="btn small" onclick="openHsn()">+ Add HSN/SAC</button></div><div class="tablewrap"><table><thead><tr><th>Code</th><th>Description</th><th>GST %</th></tr></thead><tbody>${db.hsnMasters.filter(x=>x.company===db.active).map(x=>`<tr><td>${esc(x.code)}</td><td>${esc(x.description)}</td><td>${Number(x.rate)}%</td></tr>`).join('')||'<tr><td colspan="3" class="empty">No HSN/SAC codes added yet.</td></tr>'}</tbody></table></div></section></div>
+<section class="panel"><div class="panelhead"><h3>GST ledger setup</h3><button class="btn gold" onclick="createGstLedgers()">Create standard GST ledgers</button></div><p class="muted" style="font-size:11px">Creates Input CGST/SGST/IGST and Output CGST/SGST/IGST ledgers under Duties &amp; Taxes. Existing ledgers are not duplicated.</p><div class="notice">GST rates and HSN/SAC are master data only in this build. Automatic invoice tax calculation, return filing, e-invoicing and statutory reports are not yet connected.</div></section>`}
+
+function companyProducts(){return db.products.filter(p=>p.company===db.active)}
+function stockOnHand(pid){return db.stockMoves.filter(m=>m.company===db.active&&m.productId===pid).reduce((s,m)=>s+Number(m.qty||0),0)}
+function productsPage(){
+ const rows=companyProducts();
+ return heading('INVENTORY','Product / Stock Master','Complete item details: SKU, size, colour, HSN, GST, prices and stock.',button('+ Add Product',"openProduct()"))+
+ `<section class="panel"><div class="toolbar"><input class="search" id="productSearch" placeholder="Search product, SKU, size, colour..." oninput="searchRows('productTable','productSearch')"></div><div id="productTable" class="tablewrap">${rows.length?`<table><thead><tr><th>SKU / Barcode</th><th>Product details</th><th>Category</th><th>HSN</th><th>GST</th><th class="right">Sale price</th><th class="right">Stock</th><th>Action</th></tr></thead><tbody>${rows.map(p=>`<tr><td><b>${esc(p.sku)}</b><br><small>${esc(p.barcode||'')}</small></td><td><b>${esc(p.name)}</b><br><small>${esc([p.brand,p.size,p.colour,p.unit].filter(Boolean).join(' · '))}</small></td><td>${esc(p.category||'')}</td><td>${esc(p.hsn||'')}</td><td>${Number(p.gst||0)}%</td><td class="right">${fmt(p.salePrice)}</td><td class="right">${stockOnHand(p.id)} ${esc(p.unit||'pcs')}</td><td><button class="btn small" onclick="openProduct('${p.id}')">Edit</button> <button class="btn small danger" onclick="deleteProduct('${p.id}')">Delete</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">No products yet. Add your first product to begin.</div>'}</div></section>`;
+}
+function openProduct(k){
+ const p=k?companyProducts().find(x=>x.id===k):null;
+ openModal(`<h2>${p?'Edit Product':'Add Product'}</h2><p class="desc">Create one item code for each size/colour variant when stock is tracked separately.</p><form onsubmit="saveProduct(event,'${p?.id||''}')"><div class="formgrid">
+ <div class="field"><label>Product name *</label><input name="name" required value="${esc(p?.name||'')}" placeholder="Plus Size Rayon Printed Kurti"></div>
+ <div class="field"><label>SKU / Item code *</label><input name="sku" required value="${esc(p?.sku||'')}" placeholder="CK101-3XL"></div>
+ <div class="field"><label>Barcode</label><input name="barcode" value="${esc(p?.barcode||'')}"></div>
+ <div class="field"><label>Category</label><input name="category" value="${esc(p?.category||'')}" placeholder="Kurti / Gown / Bottomwear"></div>
+ <div class="field"><label>Brand</label><input name="brand" value="${esc(p?.brand||'Curvisha')}"></div>
+ <div class="field"><label>Unit</label><select name="unit">${['pcs','set','pair','box','kg','mtr'].map(x=>`<option ${x===(p?.unit||'pcs')?'selected':''}>${x}</option>`).join('')}</select></div>
+ <div class="field"><label>Size / Variant</label><input name="size" value="${esc(p?.size||'')}" placeholder="3XL / 4XL / Free Size"></div>
+ <div class="field"><label>Colour</label><input name="colour" value="${esc(p?.colour||'')}"></div>
+ <div class="field"><label>HSN code</label><input name="hsn" value="${esc(p?.hsn||'')}" maxlength="8"></div>
+ <div class="field"><label>GST rate (%)</label><select name="gst">${db.gstRates.map(r=>`<option value="${r.rate}" ${Number(r.rate)===Number(p?.gst??5)?'selected':''}>${r.rate}%</option>`).join('')}</select></div>
+ <div class="field"><label>Purchase rate ₹ *</label><input name="purchasePrice" type="number" min="0" step=".01" required value="${p?.purchasePrice??''}"></div>
+ <div class="field"><label>Sales rate ₹ *</label><input name="salePrice" type="number" min="0" step=".01" required value="${p?.salePrice??''}"></div>
+ <div class="field"><label>Opening stock quantity</label><input name="openingQty" type="number" min="0" step=".001" value="0" ${p?'disabled':''}></div>
+ <div class="field"><label>Reorder level</label><input name="reorder" type="number" min="0" step=".001" value="${p?.reorder??0}"></div>
+ <div class="field"><label>Preferred supplier</label><input name="supplier" value="${esc(p?.supplier||'')}"></div>
+ <div class="field"><label>Description / notes</label><input name="description" value="${esc(p?.description||'')}"></div>
+ </div><div class="modalfoot"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn primary">Save Product</button></div></form>`);
+}
+function saveProduct(e,k){
+ e.preventDefault();const f=new FormData(e.target),sku=String(f.get('sku')).trim();
+ if(companyProducts().some(x=>String(x.sku).toLowerCase()===sku.toLowerCase()&&x.id!==k)){alert('SKU already exists in this company.');return}
+ const d={company:db.active,name:String(f.get('name')).trim(),sku,barcode:String(f.get('barcode')||'').trim(),category:String(f.get('category')||'').trim(),brand:String(f.get('brand')||'').trim(),unit:f.get('unit'),size:String(f.get('size')||'').trim(),colour:String(f.get('colour')||'').trim(),hsn:String(f.get('hsn')||'').trim(),gst:Number(f.get('gst')||0),purchasePrice:Number(f.get('purchasePrice')||0),salePrice:Number(f.get('salePrice')||0),reorder:Number(f.get('reorder')||0),supplier:String(f.get('supplier')||'').trim(),description:String(f.get('description')||'').trim()};
+ let p=k?companyProducts().find(x=>x.id===k):null;if(p)Object.assign(p,d);else{p={id:id(),...d};db.products.push(p);let q=Number(f.get('openingQty')||0);if(q)db.stockMoves.push({id:id(),company:db.active,productId:p.id,date:new Date().toLocaleDateString('en-CA'),type:'Opening Stock',ref:'OPENING',qty:q,rate:p.purchasePrice})}
+ save();closeModal();nav('products');
+}
+function stockPage(){
+ const ps=companyProducts();return heading('INVENTORY','Stock Summary','On-hand quantity, purchase value and low-stock alert.',button('Print',"window.print()",false))+
+ `<section class="panel"><div class="toolbar"><input class="search" id="stockSearch" placeholder="Search SKU or product..." oninput="searchRows('stockTable','stockSearch')"></div><div id="stockTable" class="tablewrap"><table><thead><tr><th>SKU</th><th>Product</th><th>Size / Colour</th><th class="right">Qty on hand</th><th class="right">Purchase rate</th><th class="right">Stock value</th><th>Status</th></tr></thead><tbody>${ps.map(p=>{let q=stockOnHand(p.id);return `<tr><td>${esc(p.sku)}</td><td>${esc(p.name)}</td><td>${esc([p.size,p.colour].filter(Boolean).join(' / '))}</td><td class="right">${q} ${esc(p.unit)}</td><td class="right">${fmt(p.purchasePrice)}</td><td class="right">${fmt(q*p.purchasePrice)}</td><td>${q<=Number(p.reorder||0)?'<span class="pill red">Reorder</span>':'<span class="pill green">In stock</span>'}</td></tr>`}).join('')||'<tr><td colspan="7" class="empty">No products added.</td></tr>'}</tbody></table></div></section>`;
+}
+function tradingPage(kind){
+ const sale=kind==='Sales',rows=(sale?db.salesInvoices:db.purchaseInvoices).filter(x=>x.company===db.active).sort((a,b)=>b.date.localeCompare(a.date));
+ return heading('TRADING','Purchase & Sales',`Item-wise ${kind.toLowerCase()} invoices with GST and stock update.`,button('+ New '+kind+' Invoice',`openTradeInvoice('${kind}')`))+
+ `<section class="panel"><div class="panelhead"><h3>${kind} invoices</h3><span class="muted">${rows.length} records</span></div><div class="tablewrap"><table><thead><tr><th>Invoice No.</th><th>Date</th><th>Party</th><th>Items</th><th class="right">Taxable</th><th class="right">GST</th><th class="right">Total</th></tr></thead><tbody>${rows.map(x=>`<tr><td><b>${esc(x.no)}</b></td><td>${datefmt(x.date)}</td><td>${esc(x.party)}</td><td>${x.items.length}</td><td class="right">${fmt(x.taxable)}</td><td class="right">${fmt(x.tax)}</td><td class="right">${fmt(x.total)}</td></tr>`).join('')||`<tr><td colspan="7" class="empty">No ${kind.toLowerCase()} invoices yet.</td></tr>`}</tbody></table></div></section>`;
+}
+
+let tradeLineCount=0,tradeCurrentKind='Purchase';
+function tradeRowMarkup(i,kind,opts){
+ const stockCol=kind==='Sales';
+ return `<tr id="tradeRow${i}"><td><select name="item${i}" required onchange="tradeFill(${i},'${kind}')"><option value="">Choose product / SKU</option>${opts}</select></td><td id="available${i}">-</td><td><input name="qty${i}" type="number" min="0" step=".001" value="0" oninput="tradeCalc()"></td><td><input name="rate${i}" type="number" min="0" step=".01" value="0" oninput="tradeCalc()"></td><td><input name="disc${i}" type="number" min="0" step=".01" value="0" oninput="tradeCalc()"></td><td><input name="gst${i}" type="number" min="0" max="100" step=".01" value="0" oninput="tradeCalc()"></td><td id="line${i}">₹0.00</td></tr>`;
+}
+function addTradeRow(kind){
+ const opts=companyProducts().map(p=>`<option value="${p.id}">${esc(p.sku)} · ${esc(p.name)} · ${esc(p.size||p.colour||'')}</option>`).join('');
+ const i=tradeLineCount++;
+ document.getElementById('tradeItemRows').insertAdjacentHTML('beforeend',tradeRowMarkup(i,kind,opts));
+}
+
+function openTradeInvoice(kind){
+ const sale=kind==='Sales',ps=companyProducts();if(!ps.length){alert('Add products in Product / Stock Master first.');nav('products');return}
+ const n=(sale?db.salesInvoices:db.purchaseInvoices).filter(x=>x.company===db.active).length+1;
+ const opts=ps.map(p=>`<option value="${p.id}">${esc(p.sku)} · ${esc(p.name)} ${esc(p.size||'')}</option>`).join('');
+ const rows=tradeRowMarkup(0,kind,opts);tradeLineCount=1;
+ openModal(`<h2>New ${kind} Invoice</h2><p class="desc">Enter party, invoice details and item-wise quantity, rate, discount and GST.</p><form onsubmit="saveTrade(event,'${kind}')"><div class="formgrid">
+ <div class="field"><label>Invoice number *</label><input name="no" required value="${sale?'SI':'PI'}-${String(n).padStart(4,'0')}"></div>
+ <div class="field"><label>Date *</label><input name="date" type="date" required value="${new Date().toLocaleDateString('en-CA')}"></div>
+ <div class="field"><label>${sale?'Customer':'Supplier'} name *</label><input name="party" required></div>
+ <div class="field"><label>Party state</label><input name="state" value="Gujarat"></div>
+ <div class="field"><label>Place of supply</label><input name="place" value="Gujarat"></div>
+ <div class="field"><label>Payment mode</label><select name="mode"><option>Credit</option><option>Cash</option><option>Bank / UPI</option></select></div></div>
+ <div class="tablewrap"><table><thead><tr><th>Product / SKU</th><th>Available stock</th><th>Qty</th><th>Rate ₹</th><th>Discount ₹</th><th>GST %</th><th>Amount</th></tr></thead><tbody id="tradeItemRows">${rows}</tbody></table></div>
+ <div class="actions" style="margin:10px 0"><button type="button" class="btn small" onclick="addTradeRow('${kind}')">+ Add another product</button><button type="button" class="btn small" onclick="closeModal();openProduct()">+ Create new product</button></div>
+ <div class="totalbar"><span>Taxable: <b id="tradeTaxable">₹0.00</b></span><span>GST: <b id="tradeTax">₹0.00</b></span><span>Total: <b id="tradeTotal">₹0.00</b></span></div>
+ <div class="field"><label>Notes</label><input name="notes"></div><div class="modalfoot"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn primary">Save Invoice</button></div></form>`);
+}
+function tradeFill(i,kind){
+ const p=companyProducts().find(x=>x.id===document.querySelector(`[name=item${i}]`).value);if(!p)return;
+ document.querySelector(`[name=rate${i}]`).value=kind==='Sales'?p.salePrice:p.purchasePrice;
+ document.querySelector(`[name=gst${i}]`).value=p.gst;
+ const stock=stockOnHand(p.id),cell=document.getElementById('available'+i);
+ if(cell)cell.textContent=stock+' '+(p.unit||'pcs');
+ const qty=document.querySelector(`[name=qty${i}]`);if(qty&&Number(qty.value)===0)qty.value=1;
+ tradeCalc();
+}
+function tradeCalc(){let taxable=0,tax=0;for(let i=0;i<tradeLineCount;i++){let q=Number(document.querySelector(`[name=qty${i}]`)?.value||0),r=Number(document.querySelector(`[name=rate${i}]`)?.value||0),d=Number(document.querySelector(`[name=disc${i}]`)?.value||0),g=Number(document.querySelector(`[name=gst${i}]`)?.value||0),base=Math.max(0,q*r-d),t=base*g/100;taxable+=base;tax+=t;const cell=$('#line'+i);if(cell)cell.textContent=fmt(base+t)}$('#tradeTaxable').textContent=fmt(taxable);$('#tradeTax').textContent=fmt(tax);$('#tradeTotal').textContent=fmt(taxable+tax)}
+function getTradeLedger(name,group,side){let l=ledgers().find(x=>x.name.toLowerCase()===name.toLowerCase());if(!l){l={id:id(),company:db.active,name,group,opening:0,side};db.ledgers.push(l)}return l}
+function saveTrade(e,kind){
+ e.preventDefault();const f=new FormData(e.target),sale=kind==='Sales',records=sale?db.salesInvoices:db.purchaseInvoices,no=String(f.get('no')).trim();
+ if(records.some(x=>x.company===db.active&&x.no.toLowerCase()===no.toLowerCase())){alert('Invoice number already exists.');return}
+ let items=[],taxable=0,tax=0;
+ for(let i=0;i<tradeLineCount;i++){const pid=f.get('item'+i),qty=Number(f.get('qty'+i)||0);if(!pid||qty<=0)continue;const p=companyProducts().find(x=>x.id===pid);if(!p)continue;
+ const rate=Number(f.get('rate'+i)||0),disc=Number(f.get('disc'+i)||0),gst=Number(f.get('gst'+i)||0);if(disc>qty*rate){alert('Discount cannot exceed item value.');return}
+ if(sale&&stockOnHand(pid)<qty){alert(`Insufficient stock for ${p.sku}. Available: ${stockOnHand(pid)}`);return}
+ const base=qty*rate-disc,t=base*gst/100;items.push({productId:pid,sku:p.sku,name:p.name,size:p.size||'',colour:p.colour||'',unit:p.unit||'pcs',qty,rate,discount:disc,gst,hsn:p.hsn||'',taxable:base,tax:t,total:base+t});taxable+=base;tax+=t;
+ }
+ if(!items.length){alert('Select at least one product and quantity.');return}
+ const total=taxable+tax,party=String(f.get('party')).trim(),date=f.get('date'),invoice={id:id(),company:db.active,no,date,party,state:f.get('state'),place:f.get('place'),mode:f.get('mode'),notes:f.get('notes'),items,taxable,tax,total,paid:f.get('mode')==='Credit'?0:total,payments:[]};
+ records.push(invoice);items.forEach(it=>db.stockMoves.push({id:id(),company:db.active,productId:it.productId,date,type:kind,ref:no,qty:sale?-it.qty:it.qty,rate:it.rate}));
+ const partyLedger=getTradeLedger(party,sale?'Sundry Debtors':'Sundry Creditors',sale?'Dr':'Cr'),mainLedger=getTradeLedger(sale?'Sales Account':'Purchase Account',sale?'Sales Accounts':'Purchase Accounts',sale?'Cr':'Dr'),taxLedger=getTradeLedger(sale?'Output GST':'Input GST','Duties & Taxes',sale?'Cr':'Dr');
+ let lines=[];if(sale){lines.push({ledgerId:partyLedger.id,ledger:partyLedger.name,dr:total,cr:0},{ledgerId:mainLedger.id,ledger:mainLedger.name,dr:0,cr:taxable});if(tax)lines.push({ledgerId:taxLedger.id,ledger:taxLedger.name,dr:0,cr:tax})}else{lines.push({ledgerId:mainLedger.id,ledger:mainLedger.name,dr:taxable,cr:0});if(tax)lines.push({ledgerId:taxLedger.id,ledger:taxLedger.name,dr:tax,cr:0});lines.push({ledgerId:partyLedger.id,ledger:partyLedger.name,dr:0,cr:total})}
+ db.vouchers.push({id:id(),company:db.active,type:kind,date,no,narration:`${kind} invoice ${no} - ${party}`,lines,debit:total,credit:total,total});
+ save();closeModal();nav(kind.toLowerCase());showEntryBalances(lines);
+}
+
+
+function registerPage(kind){
+ const sale=kind==='Sales', rows=(sale?db.salesInvoices:db.purchaseInvoices).filter(x=>x.company===db.active).sort((a,b)=>a.date.localeCompare(b.date));
+ const total=rows.reduce((n,x)=>n+Number(x.total||0),0);
+ return heading('BOOKS',kind+' Register','Complete chronological register of '+kind.toLowerCase()+' invoices.',button('Print Register',"window.print()",false))+
+ `<section class="panel"><div class="panelhead"><h3>${kind} Register</h3><span class="muted">${rows.length} invoices · ${fmt(total)}</span></div><div class="toolbar"><input class="search" id="regSearch" placeholder="Search invoice, party..." oninput="searchRows('regTable','regSearch')"></div><div class="tablewrap" id="regTable"><table><thead><tr><th>Date</th><th>Invoice</th><th>${sale?'Customer':'Supplier'}</th><th>Items</th><th class="right">Taxable</th><th class="right">GST</th><th class="right">Invoice total</th><th class="right">Paid</th><th class="right">Balance</th></tr></thead><tbody>${rows.map(x=>{let paid=Number(x.paid||0),bal=Math.max(0,x.total-paid);return `<tr><td>${datefmt(x.date)}</td><td>${esc(x.no)}</td><td>${esc(x.party)}</td><td>${(x.items||[]).length}</td><td class="right">${fmt(x.taxable)}</td><td class="right">${fmt(x.tax)}</td><td class="right">${fmt(x.total)}</td><td class="right">${fmt(paid)}</td><td class="right">${fmt(bal)}</td></tr>`}).join('')||'<tr><td colspan="9" class="empty">No invoices recorded.</td></tr>'}</tbody></table></div></section>`;
+}
+function outstandingPage(kind){
+ const sale=kind==='Sales', rows=(sale?db.salesInvoices:db.purchaseInvoices).filter(x=>x.company===db.active&&Number(x.total||0)-Number(x.paid||0)>.004).sort((a,b)=>a.date.localeCompare(b.date));
+ const total=rows.reduce((n,x)=>n+Math.max(0,x.total-Number(x.paid||0)),0);
+ return heading('CREDIT CONTROL',sale?'Bills Receivable':'Bills Payable',sale?'Track customer balances and record receipts.':'Track supplier balances and record payments.',button('Print',"window.print()",false))+
+ `<div class="stats"><div class="stat"><div class="stathead">Outstanding bills</div><div class="value">${rows.length}</div></div><div class="stat"><div class="stathead">Total ${sale?'receivable':'payable'}</div><div class="value">${fmt(total)}</div></div></div><section class="panel"><div class="panelhead"><h3>${sale?'Customer dues':'Supplier dues'}</h3></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Bill No.</th><th>Party</th><th class="right">Bill total</th><th class="right">Paid</th><th class="right">Balance</th><th>Action</th></tr></thead><tbody>${rows.map(x=>{let paid=Number(x.paid||0),bal=Math.max(0,x.total-paid);return `<tr><td>${datefmt(x.date)}</td><td>${esc(x.no)}</td><td>${esc(x.party)}</td><td class="right">${fmt(x.total)}</td><td class="right">${fmt(paid)}</td><td class="right"><b>${fmt(bal)}</b></td><td><button class="btn small" onclick="openBillPayment('${x.id}','${kind}')">Record ${sale?'Receipt':'Payment'}</button></td></tr>`}).join('')||`<tr><td colspan="7" class="empty">No outstanding ${sale?'receivable':'payable'} bills.</td></tr>`}</tbody></table></div></section>`;
+}
+function openBillPayment(k,kind){
+ const sale=kind==='Sales', inv=(sale?db.salesInvoices:db.purchaseInvoices).find(x=>x.id===k&&x.company===db.active);if(!inv)return;
+ const bal=Math.max(0,Number(inv.total||0)-Number(inv.paid||0));
+ openModal(`<h2>Record ${sale?'Receipt':'Supplier Payment'}</h2><p class="desc">${esc(inv.party)} · Bill ${esc(inv.no)} · Balance ${fmt(bal)}</p><form onsubmit="saveBillPayment(event,'${k}','${kind}')"><div class="formgrid"><div class="field"><label>Date *</label><input name="date" type="date" required value="${new Date().toLocaleDateString('en-CA')}"></div><div class="field"><label>Amount *</label><input name="amount" type="number" min=".01" max="${bal.toFixed(2)}" step=".01" required value="${bal.toFixed(2)}"></div><div class="field"><label>Payment account</label><select name="account">${ledgers().filter(l=>['Cash-in-Hand','Bank Accounts'].includes(l.group)).map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join('')}</select></div><div class="field"><label>Reference / UTR</label><input name="ref" placeholder="Optional"></div></div><div class="modalfoot"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn primary">Save Entry</button></div></form>`);
+}
+function saveBillPayment(e,k,kind){
+ e.preventDefault();const f=new FormData(e.target),sale=kind==='Sales',arr=sale?db.salesInvoices:db.purchaseInvoices,inv=arr.find(x=>x.id===k&&x.company===db.active);if(!inv)return;
+ const amount=Number(f.get('amount')),bal=Math.max(0,Number(inv.total||0)-Number(inv.paid||0));if(!(amount>0)||amount>bal+.004){alert('Enter an amount up to the outstanding balance.');return}
+ const account=ledgers().find(x=>x.id===f.get('account'));if(!account){alert('Create a Cash or Bank ledger first.');return}
+ const party=getTradeLedger(inv.party,sale?'Sundry Debtors':'Sundry Creditors',sale?'Dr':'Cr');
+ const lines=sale?[{ledgerId:account.id,ledger:account.name,dr:amount,cr:0},{ledgerId:party.id,ledger:party.name,dr:0,cr:amount}]:[{ledgerId:party.id,ledger:party.name,dr:amount,cr:0},{ledgerId:account.id,ledger:account.name,dr:0,cr:amount}];
+ inv.paid=Number(inv.paid||0)+amount;inv.payments=inv.payments||[];inv.payments.push({date:f.get('date'),amount,ref:f.get('ref')});
+ db.vouchers.push({id:id(),company:db.active,type:sale?'Receipt':'Payment',date:f.get('date'),no:(sale?'RC':'PY')+'-'+Date.now().toString().slice(-6),narration:`${sale?'Receipt against':'Payment against'} ${inv.no} - ${inv.party}${f.get('ref')?' · '+f.get('ref'):''}`,lines,debit:amount,credit:amount,total:amount});
+ save();closeModal();nav(sale?'receivable':'payable');showEntryBalances(lines);
+}
+const r2=n=>Math.round((n+Number.EPSILON)*100)/100;
+function gstAccounts(kind){const sale=kind==='Sales',gs=sale?['Sales Accounts','Direct Income','Indirect Income']:['Purchase Accounts','Direct Expenses','Indirect Expenses','Advertisement','Courier','Service','Fixed Assets'];
+ const names=ledgers().filter(l=>gs.includes(l.group)).map(l=>l.name);(sale?['Sales Account','Service Income']:['Purchase Account','Advertisement','Courier','Service']).forEach(n=>{if(!names.some(x=>x.toLowerCase()===n.toLowerCase()))names.push(n)});return names.map(n=>`<option>${esc(n)}</option>`).join('')}
+function openGstEntry(){openModal(`<h2>New GST Entry</h2><p class="desc">Bill ki amount GST ke bina likhein. CGST/SGST/IGST apne aap banega.</p><form id="gstForm" onsubmit="saveGstEntry(event)" oninput="gstCalc()"><div class="formgrid">
+<div class="field"><label>Entry type</label><select name="kind" onchange="this.form.account.innerHTML=gstAccounts(this.value)"><option value="Purchase">Purchase / Kharcha (Input GST)</option><option value="Sales">Sales / Income (Output GST)</option></select></div>
+<div class="field"><label>Date *</label><input name="date" type="date" required value="${new Date().toLocaleDateString('en-CA')}"></div>
+<div class="field"><label>Bill number *</label><input name="billNo" required></div>
+<div class="field"><label>Party name *</label><input name="party" required></div>
+<div class="field"><label>Account</label><select name="account">${gstAccounts('Purchase')}</select></div>
+<div class="field"><label>Amount (bina GST) ₹ *</label><input name="taxable" type="number" min="0.01" step="0.01" required></div>
+<div class="field"><label>GST rate</label><select name="rate">${db.gstRates.map(r=>`<option value="${Number(r.rate)}" ${Number(r.rate)===18?'selected':''}>${Number(r.rate)}%</option>`).join('')}</select></div>
+<div class="field"><label>Supply</label><select name="supply"><option value="intra">Same state (CGST + SGST)</option><option value="inter">Other state (IGST)</option></select></div>
+<div class="field"><label>Payment</label><select name="mode"><option>Credit</option><option>Cash</option><option>Bank / UPI</option></select></div></div>
+<div class="totalbar" id="gstPreview"></div><div class="modalfoot"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn primary">Save GST Entry</button></div></form>`);gstCalc()}
+function gstAmounts(f){const t=r2(Number(f.get('taxable')||0)),g=Number(f.get('rate')||0),inter=f.get('supply')==='inter',cg=inter?0:r2(t*g/200),ig=inter?r2(t*g/100):0,tax=r2(cg*2+ig);return{taxable:t,rate:g,cg,sg:cg,ig,tax,total:r2(t+tax)}}
+function gstCalc(){const a=gstAmounts(new FormData($('#gstForm')));$('#gstPreview').innerHTML=`<span>GST: <b>${fmt(a.tax)}</b></span><span>Total: <b>${fmt(a.total)}</b></span>`}
+async function saveGstEntry(e){e.preventDefault();const f=new FormData(e.target),kind=f.get('kind'),sale=kind==='Sales',a=gstAmounts(f),party=String(f.get('party')).trim(),billNo=String(f.get('billNo')).trim(),account=f.get('account'),mode=f.get('mode');
+ if(!party||!billNo||!(a.taxable>0)){alert('Party, bill number aur amount bharein.');return}
+ if(vouchers().some(v=>v.gst&&v.gst.kind===kind&&v.gst.billNo.toLowerCase()===billNo.toLowerCase()&&v.gst.party.toLowerCase()===party.toLowerCase())&&!(await ask('Is party ka ye bill number pehle se hai. Phir bhi save karein?')))return;
+ const main=getTradeLedger(account,sale?(account==='Service Income'?'Direct Income':'Sales Accounts'):(account==='Purchase Account'?'Purchase Accounts':['Advertisement','Courier','Service'].includes(account)?account:'Indirect Expenses'),sale?'Cr':'Dr');
+ const other=mode==='Cash'?getTradeLedger('Cash','Cash-in-Hand','Dr'):mode==='Bank / UPI'?getTradeLedger('Bank Account','Bank Accounts','Dr'):getTradeLedger(party,sale?'Sundry Debtors':'Sundry Creditors',sale?'Dr':'Cr');
+ const line=(l,amt,debit)=>({ledgerId:l.id,ledger:l.name,dr:debit?amt:0,cr:debit?0:amt});
+ const lines=[line(main,a.taxable,!sale)];[['CGST',a.cg],['SGST',a.sg],['IGST',a.ig]].forEach(([n,amt])=>{if(amt)lines.push(line(getTradeLedger((sale?'Output ':'Input ')+n,'Duties & Taxes',sale?'Cr':'Dr'),amt,!sale))});lines.push(line(other,a.total,sale));
+ const type=sale?'Sales':account==='Purchase Account'?'Purchase':mode==='Credit'?'Journal':'Payment';
+ db.vouchers.push({id:id(),company:db.active,type,date:f.get('date'),no:nextNo(type),narration:`GST ${kind} bill ${billNo} - ${party}`,lines,debit:a.total,credit:a.total,total:a.total,gst:{kind,billNo,party,...a}});
+ save();closeModal();nav('gstentry');showEntryBalances(lines)}
+async function deleteGstEntry(k){if(!await ask('Ye GST entry delete karein?'))return;db.vouchers=db.vouchers.filter(v=>v.id!==k);save();render()}
+function gstEntryPage(){
+ const manual=vouchers().filter(v=>v.gst);
+ const purchases=db.purchaseInvoices.filter(x=>x.company===db.active),sales=db.salesInvoices.filter(x=>x.company===db.active);
+ const all=[...purchases.map(x=>({...x,kind:'Purchase'})),...sales.map(x=>({...x,kind:'Sales'}))].sort((a,b)=>a.date.localeCompare(b.date));
+ const rows=all.map(x=>{const interstate=String(x.state||'').trim().toLowerCase()!==String((db.gstSettings[db.active]||{}).state||'Gujarat').trim().toLowerCase();const cg=interstate?0:Number(x.tax||0)/2,sg=interstate?0:Number(x.tax||0)/2,ig=interstate?Number(x.tax||0):0;return `<tr><td>${datefmt(x.date)}</td><td>${x.kind}</td><td>${esc(x.no)}</td><td>${esc(x.party)}</td><td>${esc(x.place||x.state||'')}</td><td class="right">${fmt(x.taxable)}</td><td class="right">${fmt(cg)}</td><td class="right">${fmt(sg)}</td><td class="right">${fmt(ig)}</td><td class="right">${fmt(x.total)}</td><td></td></tr>`}).join('')+manual.map(v=>{const g=v.gst;return `<tr><td>${datefmt(v.date)}</td><td>${g.kind}</td><td>${esc(g.billNo)}</td><td>${esc(g.party)}</td><td>${g.ig?'Other state':'Same state'}</td><td class="right">${fmt(g.taxable)}</td><td class="right">${fmt(g.cg)}</td><td class="right">${fmt(g.sg)}</td><td class="right">${fmt(g.ig)}</td><td class="right">${fmt(g.total)}</td><td><button class="btn small" onclick="deleteGstEntry('${v.id}')">Delete</button></td></tr>`}).join('');
+ const manualTax=k=>manual.filter(v=>v.gst.kind===k).reduce((n,v)=>n+v.gst.tax,0);
+ const input=purchases.reduce((n,x)=>n+Number(x.tax||0),0)+manualTax('Purchase'),output=sales.reduce((n,x)=>n+Number(x.tax||0),0)+manualTax('Sales');
+ return heading('TAXATION','GST Entry','Nayi GST entry karein aur GST register dekhein.',button('+ New GST Entry',"openGstEntry()")+button('Print GST Register',"window.print()",false))+
+ `<div class="stats"><div class="stat"><div class="stathead">Input GST</div><div class="value">${fmt(input)}</div><div class="hint">Purchase invoices</div></div><div class="stat"><div class="stathead">Output GST</div><div class="value">${fmt(output)}</div><div class="hint">Sales invoices</div></div><div class="stat"><div class="stathead">Net GST</div><div class="value">${fmt(output-input)}</div><div class="hint">${output>=input?'Net payable':'Net credit'}</div></div><div class="stat"><div class="stathead">Invoices</div><div class="value">${all.length+manual.length}</div><div class="hint">Purchase + sales</div></div></div>
+ <section class="panel"><div class="panelhead"><h3>GST Transaction Register</h3><span class="muted">${all.length+manual.length} entries</span></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Type</th><th>Invoice</th><th>Party</th><th>Place of supply</th><th class="right">Taxable</th><th class="right">CGST</th><th class="right">SGST</th><th class="right">IGST</th><th class="right">Total</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="11" class="empty">No GST invoices recorded yet.</td></tr>'}</tbody></table></div><p class="notice" style="margin-top:12px">GST split is estimated from the invoice party state versus the configured company state. Verify place-of-supply and tax treatment before using this register for GST returns.</p></section>`;
+}
+
+function render(){updateTop();$('#crumb').textContent=({ledgerreport:'Ledger Statement',trial:'Trial Balance',pnl:'Profit & Loss',balance:'Balance Sheet',daybook:'Day Book',masters:'Account Masters',gst:'GST Masters',vouchers:'Voucher Entry',balances:'Ledger Balances',cashbook:'Cash / Bank Book',expense:'Expense Analysis'}[page]||page[0].toUpperCase()+page.slice(1));let map={expense:expensePage,cashbook:cashBookPage,balances:balancesPage,dashboard,companies,masters,gst:gstPage,gstentry:gstEntryPage,purchaseregister:()=>registerPage('Purchase'),salesregister:()=>registerPage('Sales'),receivable:()=>outstandingPage('Sales'),payable:()=>outstandingPage('Purchase'),products:productsPage,purchase:()=>tradingPage('Purchase'),sales:()=>tradingPage('Sales'),stock:stockPage,vouchers:vouchersPage,daybook,ledgerreport:ledgerReport,trial:trialPage,pnl,balance,settings};$('#view').innerHTML=(map[page]||dashboard)();if(page==='ledgerreport')showLedger();if(page==='cashbook')showBook();if(page==='expense')showExpense()}
+
+async function deleteProduct(k){
+ const p=companyProducts().find(x=>x.id===k);if(!p)return;
+ const used=[...db.purchaseInvoices,...db.salesInvoices].some(inv=>(inv.items||[]).some(line=>line.productId===k));
+ if(used){alert('This product is linked to existing invoices. It cannot be deleted without affecting transaction history.');return}
+ if(!(await ask('Delete product '+p.name+' ('+p.sku+') and its stock movements?')))return;
+ db.products=db.products.filter(x=>x.id!==k);db.stockMoves=db.stockMoves.filter(x=>x.productId!==k||x.company!==db.active);save();nav('products');
+}
+async function deleteCompany(k){
+ const c=db.companies.find(x=>x.id===k);if(!c)return;
+ if(!(await ask('Delete '+c.name+' and all its ledgers, vouchers, products and invoices? Download a backup first if you need these records.')))return;
+ db.companies=db.companies.filter(x=>x.id!==k);db.ledgers=db.ledgers.filter(x=>x.company!==k);db.vouchers=db.vouchers.filter(x=>x.company!==k);
+ db.products=db.products.filter(x=>x.company!==k);db.stockMoves=db.stockMoves.filter(x=>x.company!==k);db.purchaseInvoices=db.purchaseInvoices.filter(x=>x.company!==k);db.salesInvoices=db.salesInvoices.filter(x=>x.company!==k);
+ if(db.active===k)db.active=db.companies[0]?.id||'';save();render();
+}
+
+function switchCo(x){db.active=x;save();nav('dashboard')}
+function openModal(s){$('#modal').innerHTML=s;$('#backdrop').classList.add('show')}
+function closeModal(){$('#backdrop').classList.remove('show')}
+$('#backdrop').addEventListener('click',e=>{if(e.target.id==='backdrop')closeModal()});
+function openCompany(){openModal(`<h2>Add Company</h2><p class="desc">Create a new company with fully separate ledgers and vouchers.</p><form onsubmit="addCompany(event)"><div class="field"><label>Company name *</label><input name="name" required placeholder="Business legal name"></div><div class="formgrid"><div class="field"><label>Address</label><input name="address" placeholder="City, State"></div><div class="field"><label>Financial year *</label><input name="financialYear" required value="2026-2027" pattern="[0-9]{4}[-–/][0-9]{2,4}" placeholder="2026-2027"></div><div class="field"><label>GSTIN</label><input name="gstin" maxlength="15"></div><div class="field"><label>PAN</label><input name="pan" maxlength="10"></div></div><div class="modalfoot"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn primary">Create Company</button></div></form>`)}
+function addCompany(e){e.preventDefault();let f=new FormData(e.target),fy=normaliseFY(f.get('financialYear'));if(!fy){alert('Enter a valid financial year, such as 2026-2027.');return}let c={id:id(),name:f.get('name').trim(),address:f.get('address'),fy,financialYears:[fy],gstin:f.get('gstin').toUpperCase(),pan:f.get('pan').toUpperCase()};db.companies.push(c);db.active=c.id;save();closeModal();nav('dashboard')}
+function openLedger(){openModal(`<h2>Create Ledger</h2><p class="desc">Add a ledger under an account group in ${esc(co().name)}.</p><form onsubmit="addLedger(event)"><div class="field"><label>Ledger name *</label><input name="name" required placeholder="e.g. HDFC Current Account"></div><div class="formgrid"><div class="field"><label>Under group *</label><select name="group">${groups.map(g=>`<option ${g==='Sundry Debtors'?'selected':''}>${g}</option>`).join('')}</select></div><div class="field"><label>Opening balance (₹)</label><input name="opening" type="number" min="0" step=".01" value="0"></div><div class="field"><label>Opening balance type</label><select name="side"><option>Dr</option><option>Cr</option></select></div></div><div class="modalfoot"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn primary">Save Ledger</button></div></form>`)}
+function addLedger(e){e.preventDefault();if(!createLedger(new FormData(e.target)))return;save();closeModal();nav('masters')}
+function editLedger(k){let l=ledgers().find(x=>x.id===k);if(!l)return;openModal(`<h2>Edit Ledger</h2><p class="desc">Update ledger master details.</p><form onsubmit="updateLedger(event,'${k}')"><div class="field"><label>Ledger name *</label><input name="name" required value="${esc(l.name)}"></div><div class="formgrid"><div class="field"><label>Under group</label><select name="group">${groups.map(g=>`<option ${g===l.group?'selected':''}>${g}</option>`).join('')}</select></div><div class="field"><label>Opening balance (₹)</label><input name="opening" type="number" min="0" step=".01" value="${l.opening}"></div><div class="field"><label>Opening balance type</label><select name="side"><option ${l.side==='Dr'?'selected':''}>Dr</option><option ${l.side==='Cr'?'selected':''}>Cr</option></select></div></div><div class="modalfoot"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn primary">Update Ledger</button></div></form>`)}
+function updateLedger(e,k){e.preventDefault();let l=ledgers().find(x=>x.id===k),f=new FormData(e.target);if(!l)return;l.name=f.get('name').trim();l.group=f.get('group');l.opening=Number(f.get('opening')||0);l.side=f.get('side');save();closeModal();nav('masters')}
+async function deleteLedger(k){let l=ledgers().find(x=>x.id===k);if(!l)return;if(vouchers().some(v=>v.lines.some(x=>x.ledgerId===k))){alert('This ledger has voucher postings and cannot be deleted.');return}if(await ask('Delete ledger '+l.name+'?')){db.ledgers=db.ledgers.filter(x=>x.id!==k);save();nav('masters')}}
+function saveGstSettings(e){e.preventDefault();let f=new FormData(e.target);db.gstSettings[db.active]={regType:f.get('regType'),gstin:f.get('gstin').toUpperCase(),state:f.get('state'),stateCode:f.get('stateCode'),treatment:f.get('treatment'),place:f.get('place')};co().gstin=f.get('gstin').toUpperCase();save();alert('GST setup saved.')}
+function openGstRate(){openModal(`<h2>Add GST Rate</h2><p class="desc">Create a GST percentage for use in tax masters.</p><form onsubmit="saveGstRate(event)"><div class="formgrid"><div class="field"><label>Tax name *</label><input name="name" required placeholder="e.g. GST 18%"></div><div class="field"><label>GST rate (%) *</label><input name="rate" type="number" min="0" max="100" step=".01" required placeholder="18"></div></div><div class="modalfoot"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn primary">Save Rate</button></div></form>`)}
+function saveGstRate(e){e.preventDefault();let f=new FormData(e.target),rate=Number(f.get('rate'));if(db.gstRates.some(x=>Number(x.rate)===rate)){alert('This GST rate already exists.');return}db.gstRates.push({id:id(),name:f.get('name').trim(),rate});save();closeModal();nav('gst')}
+async function deleteGstRate(k){if(await ask('Delete this GST rate?')){db.gstRates=db.gstRates.filter(x=>x.id!==k);save();nav('gst')}}
+function openHsn(){openModal(`<h2>Add HSN / SAC</h2><p class="desc">Save a product or service classification code and its GST rate.</p><form onsubmit="saveHsn(event)"><div class="formgrid"><div class="field"><label>HSN / SAC code *</label><input name="code" required maxlength="8" placeholder="e.g. 6204"></div><div class="field"><label>GST rate</label><select name="rate">${db.gstRates.map(r=>`<option value="${r.rate}">${esc(r.name)} (${r.rate}%)</option>`).join('')}</select></div></div><div class="field"><label>Description *</label><input name="description" required placeholder="Product / service description"></div><div class="modalfoot"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn primary">Save HSN/SAC</button></div></form>`)}
+function saveHsn(e){e.preventDefault();let f=new FormData(e.target);db.hsnMasters.push({id:id(),company:db.active,code:f.get('code').trim(),description:f.get('description').trim(),rate:Number(f.get('rate'))});save();closeModal();nav('gst')}
+function createGstLedgers(){let names=['Input CGST','Input SGST','Input IGST','Output CGST','Output SGST','Output IGST'];let added=0;names.forEach(name=>{if(!ledgers().some(l=>l.name.toLowerCase()===name.toLowerCase())){db.ledgers.push({id:id(),company:db.active,name,group:'Duties & Taxes',opening:0,side:name.startsWith('Input')?'Dr':'Cr'});added++}});save();alert(added+' GST ledger(s) created.');nav('masters')}
+function openVoucher(type='Payment',full){editingId=null;if(!full&&(type==='Receipt'||type==='Payment')){openCashEntry(type);return}let opts=ledgers().map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join('');openModal(`<h2>Voucher Entry</h2><p class="desc">Enter a balanced double-entry voucher for ${esc(co().name)}.</p><form id="voucherForm" onsubmit="saveVoucher(event)"><div class="formgrid"><div class="field"><label>Voucher type *</label><select name="type" id="vType" onchange="setVoucherNo()">${types.map(t=>`<option ${t===type?'selected':''}>${t}</option>`).join('')}</select></div><div class="field"><label>Voucher date *</label><input name="date" type="date" required value="${new Date().toLocaleDateString('en-CA')}"></div><div class="field"><label>Voucher number</label><input name="no" id="vNo" required value="${nextNo(type)}"></div><div class="field"><label>Narration / particulars</label><input name="narration" placeholder="Brief transaction description"></div></div><div class="voucher-lines"><table><thead><tr><th>Ledger account</th><th>Debit (₹)</th><th>Credit (₹)</th></tr></thead><tbody>${[0,1].map(i=>`<tr><td><select name="ledger${i}" required onchange="calcVoucher()"><option value="">Select ledger</option>${opts}</select><div class="hint bal" style="margin-top:4px;line-height:1.6"></div></td><td><input name="dr${i}" type="number" min="0" step=".01" value="0" oninput="calcVoucher()"></td><td><input name="cr${i}" type="number" min="0" step=".01" value="0" oninput="calcVoucher()"></td></tr>`).join('')}</tbody></table></div><button type="button" class="btn small" onclick="addVoucherLine()">+ Line add karein</button><div class="totalbar"><span>Debit: <b id="drTotal">₹0.00</b></span><span>Credit: <b id="crTotal">₹0.00</b></span><span id="balanceState" class="unbalanced">Not balanced</span></div><p class="muted" style="font-size:10px">Do ya zyada ledger lines bharein. Debit total aur Credit total barabar hona chahiye.</p><div class="modalfoot"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn primary">Save Voucher</button></div></form>`)}
+function nextNo(t){return t.slice(0,2).toUpperCase()+'-'+String(vouchers().filter(v=>v.type===t).reduce((m,v)=>Math.max(m,Number((String(v.no).match(/(\d+)$/)||[])[1])||0),0)+1).padStart(4,'0')}
+function setVoucherNo(){const old=editingId&&vouchers().find(x=>x.id===editingId),t=$('#vType').value;if(!old&&(t==='Receipt'||t==='Payment')){openCashEntry(t);return}$('#vNo').value=old&&old.type===t?old.no:nextNo(t)}
+const voucherIdx=()=>[...document.querySelectorAll('#voucherForm select[name^=ledger]')].map(x=>Number(x.name.slice(6)));
+function addVoucherLine(){const body=document.querySelector('#voucherForm tbody'),i=body.rows.length,row=body.rows[0].cloneNode(true);row.querySelector('.pickbox')?.remove();row.querySelectorAll('select').forEach(x=>{delete x.dataset.pick;x.hidden=false});row.querySelectorAll('[name]').forEach(x=>{x.name=x.name.replace(/\d+$/,i);x.value=x.tagName==='SELECT'?'':'0';x.required=false});row.querySelector('.bal').textContent='';body.appendChild(row)}
+const isMoney=k=>['Cash-in-Hand','Bank Accounts'].includes(ledgers().find(l=>l.id===k)?.group);
+// ---- Cash / Bank entry: one screen, many accounts ----
+function cashSide(v){if(!['Receipt','Payment'].includes(v.type)||v.gst||v.lines.length!==2)return null;const r=v.type==='Receipt',money=v.lines.find(x=>(r?x.dr:x.cr)>0),other=v.lines.find(x=>x!==money);return money&&other&&isMoney(money.ledgerId)?{money,other}:null}
+function openCashEntry(type,v){editingId=v?v.id:null;const side=v&&cashSide(v),money=ledgers().filter(l=>isMoney(l.id));
+ openModal(`<h2>${v?'Edit ':''}Cash / Bank Entry</h2><p class="desc">Dr / Cr apne aap lagega.</p><form id="cashForm" onsubmit="saveCash(event)" oninput="cashCalc()" onchange="cashCalc()"><div class="formgrid"><div class="field"><label>Date *</label><input name="date" type="date" required value="${v?v.date:new Date().toLocaleDateString('en-CA')}"></div><div class="field"><label>Cash / Bank account *</label><select name="cash" required>${money.map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join('')}</select></div></div><div class="notice" id="cashBal" style="font-size:13px"></div><div id="cashRows"></div>${v?'':'<button type="button" class="btn small" onclick="addCashRow()">+ Aur entry</button>'}<div id="cashTotal" style="margin-top:12px"></div><div class="modalfoot"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn primary">Save</button></div></form>`);
+ if(side)$('#cashForm').cash.value=side.money.ledgerId;
+ addCashRow(v?v.type:type,side?side.other.ledgerId:'',v?v.total:'',v?v.narration:'')}
+function addCashRow(type,account='',amount='',narration=''){const rows=$('#cashRows'),last=rows.lastElementChild;type=type||(last?last.querySelector('.cType').value:'Receipt');
+ const row=document.createElement('div');row.className='cashrow';row.style.cssText='border:1px solid var(--line);border-radius:9px;padding:10px;margin-bottom:10px';
+ row.innerHTML=`<div class="field"><label>Account name</label><select class="cAcc"><option value="">Ledger chunein</option>${[...ledgers()].sort((a,b)=>a.name.localeCompare(b.name)).map(l=>`<option value="${l.id}">${esc(l.name)} — ${fmtBal(balanceOf(l.id))}</option>`).join('')}</select></div><div class="formgrid" style="grid-template-columns:1fr 1fr"><div class="field"><label>Receipt / Payment</label><select class="cType"><option value="Receipt">Receipt</option><option value="Payment">Payment</option></select></div><div class="field"><label>Amount ₹</label><input class="cAmt" type="number" min="0" step="0.01" inputmode="decimal"></div></div><div class="field"><label>Narration</label><input class="cNote"></div><div class="cInfo" style="font-size:13px"></div>`;
+ rows.appendChild(row);row.querySelector('.cType').value=type;row.querySelector('.cAcc').value=account;row.querySelector('.cAmt').value=amount;row.querySelector('.cNote').value=narration;cashCalc()}
+function cashCalc(){const form=$('#cashForm'),cash=form.cash.value,old=editingId&&vouchers().find(x=>x.id===editingId),bal={};
+ const get=k=>k in bal?bal[k]:(bal[k]=balanceOf(k)-(old?old.lines.filter(x=>x.ledgerId===k).reduce((t,x)=>t+x.dr-x.cr,0):0));
+ const opening=cash?get(cash):0;let inAmt=0,outAmt=0;
+ document.querySelectorAll('#cashRows .cashrow').forEach(row=>{const k=row.querySelector('.cAcc').value,a=Number(row.querySelector('.cAmt').value||0),r=row.querySelector('.cType').value==='Receipt',info=row.querySelector('.cInfo');
+  if(!k){info.textContent='';return}if(k===cash){info.innerHTML='<b class="red">Cash/Bank account se alag ledger chunein.</b>';return}
+  const before=get(k);bal[k]=before+(r?-a:a);if(cash)bal[cash]=get(cash)+(r?a:-a);if(r)inAmt+=a;else outAmt+=a;
+  info.innerHTML=`Balance: ${fmtBal(before)} → <b>${fmtBal(bal[k])}</b>`});
+ $('#cashBal').innerHTML=cash?`Current balance: <b>${fmtBal(opening)}</b>`:'Cash ya Bank ledger banayein.';
+ $('#cashTotal').innerHTML=[['Opening',fmtBal(opening)],['Total Receipt',fmt(inAmt)],['Total Payment',fmt(outAmt)],['Closing',fmtBal(cash?get(cash):0)]].map(([n,x])=>`<div class="rline"><span>${n}</span><b>${x}</b></div>`).join('')}
+function saveCash(e){e.preventDefault();const form=e.target,cash=ledgers().find(l=>l.id===form.cash.value),date=form.date.value,entries=[];
+ for(const row of document.querySelectorAll('#cashRows .cashrow')){const k=row.querySelector('.cAcc').value,a=r2(Number(row.querySelector('.cAmt').value||0));if(!k&&!a)continue;
+  const l=ledgers().find(x=>x.id===k);if(!l||!(a>0)||!cash||k===cash.id){toast('Har entry me sahi ledger aur amount bharein.');return}
+  entries.push({l,a,type:row.querySelector('.cType').value,narration:row.querySelector('.cNote').value})}
+ if(!entries.length){toast('Kam se kam ek entry bharein.');return}
+ const all=[];entries.forEach(x=>{const r=x.type==='Receipt',line=(l,dr,cr)=>({ledgerId:l.id,ledger:l.name,dr,cr}),lines=r?[line(cash,x.a,0),line(x.l,0,x.a)]:[line(x.l,x.a,0),line(cash,0,x.a)];
+  const old=editingId&&vouchers().find(v=>v.id===editingId),data={company:db.active,type:x.type,date,no:old&&old.type===x.type?old.no:nextNo(x.type),narration:x.narration,lines,debit:x.a,credit:x.a,total:x.a};
+  if(old)Object.assign(old,data);else db.vouchers.push({id:id(),...data});all.push(...lines)});
+ editingId=null;save();closeModal();render();showEntryBalances(all)}
+function showBalances(){const change={},rows=voucherIdx().map(i=>{const pick=document.querySelector(`[name=ledger${i}]`),k=pick.value;if(k)change[k]=(change[k]||0)+Number(document.querySelector(`[name=dr${i}]`).value||0)-Number(document.querySelector(`[name=cr${i}]`).value||0);return [pick,k]});rows.forEach(([pick,k])=>{const box=pick.parentElement.querySelector('.bal');box.innerHTML=k?`Balance: ${fmtBal(balanceOf(k))}<br><b>Entry ke baad: ${fmtBal(balanceOf(k)+change[k])}</b>`:''})}
+function calcVoucher(){showBalances();let dr=0,cr=0;voucherIdx().forEach(i=>{dr+=Number(document.querySelector(`[name=dr${i}]`).value||0);cr+=Number(document.querySelector(`[name=cr${i}]`).value||0)});$('#drTotal').textContent=fmt(dr);$('#crTotal').textContent=fmt(cr);let ok=dr>0&&Math.abs(dr-cr)<.005;$('#balanceState').textContent=ok?'Balanced':'Not balanced';$('#balanceState').className=ok?'balanced':'unbalanced'}
+function saveVoucher(e){e.preventDefault();let f=new FormData(e.target),lines=[];voucherIdx().forEach(i=>{let ledgerId=f.get('ledger'+i),dr=Number(f.get('dr'+i)||0),cr=Number(f.get('cr'+i)||0);if(ledgerId&&(dr||cr)){let l=ledgers().find(x=>x.id===ledgerId);lines.push({ledgerId,ledger:l.name,dr,cr})}});let dr=lines.reduce((s,x)=>s+x.dr,0),cr=lines.reduce((s,x)=>s+x.cr,0);if(lines.length<2||dr<=0||Math.abs(dr-cr)>.005){alert('Please enter at least two ledger lines with equal debit and credit totals.');return}if(lines.some(x=>x.dr>0&&x.cr>0)){alert('A ledger line cannot contain both debit and credit.');return}const data={company:db.active,type:f.get('type'),date:f.get('date'),no:f.get('no'),narration:f.get('narration'),lines,debit:dr,credit:cr,total:dr},old=editingId&&vouchers().find(x=>x.id===editingId);if(old)Object.assign(old,data);else db.vouchers.push({id:id(),...data});editingId=null;save();closeModal();nav('vouchers');showEntryBalances(lines)}
+async function backup(){const text=JSON.stringify(db,null,2),name='ledgerpro-backup-'+new Date().toLocaleDateString('en-CA')+'.json';
+ if(window.claude){try{const d=await window.claude.use('downloads');if(!d)throw Error();await d.save({filename:name,data:text});toast('Backup save ho gaya')}catch(e){if(e&&e.code==='declined')return;copyBackup(text)}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
+function copyBackup(text){openModal(`<h2>Backup copy karein</h2><p class="desc">File download nahi ho payi. Ye text copy karke WhatsApp ya Notes me save karein.</p><div class="field"><textarea id="bk" readonly></textarea></div><div class="modalfoot"><button class="btn" onclick="closeModal()">Close</button><button class="btn primary" id="cp">Copy</button></div>`);$('#bk').value=text;$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(text);toast('Copy ho gaya')}catch(_){$('#bk').select();toast('Text select hai, ab copy karein')}}}
+const DEFAULT_GST=()=>[0,5,12,18,28].map(r=>({id:'g'+r,name:'GST '+r+'%',rate:r}));
+function parseBackup(text){let d=JSON.parse(String(text).replace(/^\uFEFF/,'').trim());if(d&&d.data&&!d.companies)d=d.data;
+ if(!d||!Array.isArray(d.companies)||!d.companies.length||!d.companies.every(c=>c&&c.id&&c.name))throw Error('File me company data nahi mila. LedgerPro ka .json backup chunein.');
+ return d}
+function applyBackupData(d){d=normaliseData(d);
+ ['hsnMasters','products','stockMoves','purchaseInvoices','salesInvoices'].forEach(k=>{if(!Array.isArray(d[k]))d[k]=[]});
+ if(!Array.isArray(d.gstRates)||!d.gstRates.length)d.gstRates=DEFAULT_GST();
+ d.gstSettings=d.gstSettings||{};
+ [...d.purchaseInvoices,...d.salesInvoices].forEach(x=>{if(x.paid===undefined)x.paid=x.mode==='Credit'?0:Number(x.total||0);x.payments=x.payments||[]});
+ if(!d.companies.some(c=>c.id===d.active))d.active=d.companies[0].id;
+ LS.setItem(STORE+'_before_restore',JSON.stringify({savedAt:new Date().toISOString(),data:db}));
+ db=d;save();render()}
+function askRestore(d,title){
+ openModal(`<h2>${title}</h2><p class="desc">Companies: ${d.companies.map(c=>esc(c.name)).join(', ')}<br>Vouchers: ${(d.vouchers||[]).length}<br><br>Abhi ka data is se replace ho jayega.</p><div class="modalfoot"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button type="button" class="btn primary" id="doRestore">Restore karein</button></div>`);
+ $('#doRestore').onclick=()=>{try{applyBackupData(d);showMessage('Restore ho gaya',storageOK?'Aapka data wapas aa gaya hai.':'Data dikh raha hai, lekin is viewer me SAVE nahi hoga. File ko Chrome me kholkar dobara restore karein.')}catch(err){showMessage('Restore nahi hua',err.message)}}}
+function showMessage(title,text){openModal(`<h2>${esc(title)}</h2><p class="desc">${esc(text)}</p><div class="modalfoot"><button type="button" class="btn primary" onclick="closeModal()">OK</button></div>`)}
+function restore(e){const input=e.target,file=input.files&&input.files[0];if(!file)return;const r=new FileReader();
+ r.onload=()=>{input.value='';try{askRestore(parseBackup(r.result),'Backup restore karein?')}catch(err){showMessage('Restore nahi hua',err instanceof SyntaxError?'Ye file JSON backup nahi hai ya adhoori/kharab hai.':err.message)}};
+ r.onerror=()=>{input.value='';showMessage('Restore nahi hua','File read nahi ho payi. File ko phone me download karke dobara chunein.')};
+ r.readAsText(file)}
+function restoreLocalBackup(){const raw=LS.getItem(STORE+'_before_restore')||LS.getItem(STORE+'_safety_backup');if(!raw){showMessage('Safety copy nahi mili','Is browser me koi safety copy nahi hai.');return}try{askRestore(parseBackup(raw),'Browser safety copy restore karein?')}catch(_){showMessage('Restore nahi hua','Safety copy kharab hai.')}}
+function login(e){
+ if(e && e.preventDefault)e.preventDefault();
+ const email=String(document.getElementById('loginUser').value||'').trim().toLowerCase();
+ const password=String(document.getElementById('loginPass').value||'').trim();
+ const error=document.getElementById('loginError');
+ const validEmail=['admin@ledgerpro.com','admin'].includes(email);
+ const validPassword=(password==='LedgerPro@123');
+ if(!validEmail || !validPassword){
+  error.textContent='Login details do not match. Enter admin@ledgerpro.com and LedgerPro@123 exactly (no spaces).';
+  return false;
+ }
+ try{
+  SS.setItem('ledgerpro_demo_session','active');
+  SS.setItem('ledgerpro_demo_email','admin@ledgerpro.com');
+  error.textContent='';
+  document.getElementById('loginScreen').style.display='none';
+  document.getElementById('appLayout').style.display='';window.scrollTo(0,0);
+  render();
+  if(!storageOK)alert('Is viewer me data SAVE nahi hoga. File ko Chrome me kholein.');
+  return false;
+ }catch(err){
+  document.getElementById('appLayout').style.display='none';
+  document.getElementById('loginScreen').style.display='grid';
+  error.textContent='App open nahi ho payi: '+err.message;
+  return false;
+ }
+}
+function showApp(){if(SS.getItem('ledgerpro_demo_session')==='active'){$('#loginScreen').style.display='none';$('#appLayout').style.display='';render()}}
+function logout(){SS.removeItem('ledgerpro_demo_session');$('#appLayout').style.display='none';$('#loginScreen').style.display='grid';$('#loginPass').value=''}
+function toast(m){const t=document.createElement('div');t.textContent=m;t.setAttribute('role','status');t.style.cssText='position:fixed;left:12px;right:12px;bottom:16px;max-width:460px;margin:auto;background:#691621;color:#fff;padding:12px 16px;border-radius:10px;z-index:20;text-align:center';document.body.appendChild(t);setTimeout(()=>t.remove(),4000)}
+window.alert=toast;
+function ask(msg){return new Promise(res=>{const w=document.createElement('div');w.className='modalback show';w.style.zIndex=15;w.innerHTML=`<div class="modal"><p>${esc(msg)}</p><div class="modalfoot"><button class="btn">Cancel</button><button class="btn primary">OK</button></div></div>`;document.body.appendChild(w);const [n,y]=w.querySelectorAll('button');n.onclick=()=>{w.remove();res(false)};y.onclick=()=>{w.remove();res(true)}})}
+
+// ---- Online saving (only on the published website) ----
+let cloud=null,timer=null,pushing=false;
+function status(t){const e=$('#sync');if(e)e.textContent=t}
+function schedulePush(){if(!cloud)return;status('Saving…');clearTimeout(timer);timer=setTimeout(push,1200)}
+async function readMeta(){const m=await cloud.col.doc('meta').get();if(m.metadata&&m.metadata.fromCache)throw Error('offline');return m.exists?m.data():null}
+async function readCloud(meta){let t='';for(let i=0;i<meta.n;i++){const d=await cloud.col.doc(meta.rev+'-'+i).get();if(!d.exists)throw Error('incomplete');t+=d.data().t}return parseBackup(t)}
+async function push(){if(!cloud)return;if(pushing){schedulePush();return}pushing=true;
+ try{const stamp=LS.getItem(STORE+'_dirty'),old=await readMeta();
+  if(old&&old.rev!==LS.getItem(STORE+'_rev')){pushing=false;await resolve(old);return}
+  const text=JSON.stringify(db),rev='r'+Date.now().toString(36),n=Math.ceil(text.length/60000);
+  for(let i=0;i<n;i++)await cloud.col.doc(rev+'-'+i).set({t:text.slice(i*60000,(i+1)*60000)});
+  await cloud.col.doc('meta').set({rev,n,savedAt:new Date().toISOString()});
+  LS.setItem(STORE+'_rev',rev);
+  if(LS.getItem(STORE+'_dirty')===stamp){LS.removeItem(STORE+'_dirty');status('Online saved ✓')}else schedulePush();
+  if(old)for(let i=0;i<old.n;i++)cloud.col.doc(old.rev+'-'+i).delete().catch(()=>{});
+ }catch(e){status('Online save nahi hua. Backup download karein')}
+ pushing=false}
+function useCloudData(d,meta){LS.setItem(STORE+'_before_restore',JSON.stringify({data:db}));db=normaliseData(d);LS.setItem(STORE,JSON.stringify(db));LS.setItem(STORE+'_rev',meta.rev);LS.removeItem(STORE+'_dirty');closeModal();if($('#appLayout').style.display!=='none')render();status('Online saved ✓')}
+async function resolve(meta){const d=await readCloud(meta);
+ if(!LS.getItem(STORE+'_dirty')){useCloudData(d,meta);return}
+ const useOnline=await ask('Online data aur is device ka data alag hai. OK = online data lein ('+d.vouchers.length+' vouchers). Cancel = is device ka data rakhein ('+db.vouchers.length+' vouchers) aur online ko replace karein.');
+ if(useOnline)useCloudData(d,meta);else{LS.setItem(STORE+'_rev',meta.rev);schedulePush()}}
+async function startCloud(){if(!window.claude)return;status('Online data check ho raha hai…');
+ try{const [dbx,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);const uid=user&&await user.id();if(!dbx||!uid)throw Error();
+  cloud={col:dbx.collection('data/users/'+uid)};const meta=await readMeta();
+  if(meta&&meta.rev!==LS.getItem(STORE+'_rev'))await resolve(meta);
+  else if(LS.getItem(STORE+'_dirty'))schedulePush();else status(meta?'Online saved ✓':'Online save chalu hai')
+ }catch(e){cloud=null;status('Sirf is device par save')}}
+function setTheme(m){document.documentElement.dataset.mode=m;document.querySelectorAll('.themebtn').forEach(b=>b.textContent=m==='dark'?'☀️ Light':'🌙 Dark')}
+function toggleTheme(){const m=document.documentElement.dataset.mode==='dark'?'light':'dark';LS.setItem('ledgerpro_theme',m);setTheme(m)}
+setTheme(LS.getItem('ledgerpro_theme')==='dark'?'dark':'light');
+// ---- v2: dashboard, books, reports ----
+const INCOME=['Sales Accounts','Direct Income','Indirect Income'],EXPENSE=['Purchase Accounts','Direct Expenses','Indirect Expenses','Advertisement','Courier','Service'],ASSET=['Fixed Assets','Investments','Current Assets','Bank Accounts','Cash-in-Hand','Sundry Debtors'];
+const today=()=>new Date().toLocaleDateString('en-CA');
+const netAll=()=>ledgers().map(l=>({l,n:balanceOf(l.id)}));
+const sum=a=>Math.round(a.reduce((t,x)=>t+x,0)*100)/100;
+const profitNow=rows=>-sum(rows.filter(r=>INCOME.includes(r.l.group)||EXPENSE.includes(r.l.group)).map(r=>r.n));
+function moneyFlow(v){const m=v.lines.filter(x=>isMoney(x.ledgerId));return{in:sum(m.map(x=>x.dr)),out:sum(m.map(x=>x.cr)),contra:m.length===v.lines.length}}
+function dashboard(){const rows=netAll(),vs=vouchers(),g=n=>sum(rows.filter(r=>r.l.group===n).map(r=>r.n));
+ const cash=g('Cash-in-Hand'),bank=g('Bank Accounts'),due=rows.filter(r=>r.l.group==='Sundry Debtors'&&r.n>0),owe=rows.filter(r=>r.l.group==='Sundry Creditors'&&r.n<0);
+ const flows=vs.map(v=>({v,f:moneyFlow(v)})).filter(x=>!x.f.contra),todayF=flows.filter(x=>x.v.date===today());
+ const months=[...Array(6)].map((_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-5+i);const key=d.toLocaleDateString('en-CA').slice(0,7),list=flows.filter(x=>x.v.date.startsWith(key));return{name:d.toLocaleDateString('en-IN',{month:'short'}),in:sum(list.map(x=>x.f.in)),out:sum(list.map(x=>x.f.out))}});
+ const max=Math.max(1,...months.flatMap(m=>[m.in,m.out])),profit=profitNow(rows),low=companyProducts().filter(p=>stockOnHand(p.id)<=Number(p.reorder||0));
+ const top=(list,empty)=>[...list].sort((a,b)=>Math.abs(b.n)-Math.abs(a.n)).slice(0,5).map(r=>`<button class="lrow" onclick="openStatement('${r.l.id}')"><span>${esc(r.l.name)}</span><b>${fmtBal(r.n)}</b></button>`).join('')||`<div class="empty">${empty}</div>`;
+ const act=(icon,label,fn)=>`<button onclick="${fn}"><i>${icon}</i>${label}</button>`;
+ return heading('OVERVIEW',esc(co()?.name||'Dashboard'),new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})+' · FY '+esc(fyLabel(co()?.fy)))+
+ `<section class="hero"><small>Cash + Bank balance</small><div class="big">${fmtBal(cash+bank)}</div><div class="split"><div>Cash<b>${fmtBal(cash)}</b></div><div>Bank<b>${fmtBal(bank)}</b></div><div>Aaj aaya<b>${fmt(sum(todayF.map(x=>x.f.in)))}</b></div><div>Aaj gaya<b>${fmt(sum(todayF.map(x=>x.f.out)))}</b></div></div></section>
+ <div class="actiongrid">${act('↓','Receipt',"openVoucher('Receipt')")}${act('↑','Payment',"openVoucher('Payment')")}${act('↗','Sales',"openTradeInvoice('Sales')")}${act('↙','Purchase',"openTradeInvoice('Purchase')")}${act('⇄','Journal',"openVoucher('Journal')")}${act('+','Naya Ledger',"openLedger()")}</div>
+ <p class="keys">Shortcut: <kbd>Alt+R</kbd> Receipt · <kbd>Alt+P</kbd> Payment · <kbd>Alt+J</kbd> Journal · <kbd>Alt+C</kbd> Contra · <kbd>Alt+S</kbd> Sales · <kbd>Alt+U</kbd> Purchase · <kbd>Alt+B</kbd> Balances</p>
+ <div class="stats"><div class="stat"><div class="stathead">Lena baaki (Receivable)</div><div class="value">${fmt(sum(due.map(r=>r.n)))}</div><div class="hint">${due.length} party</div></div><div class="stat"><div class="stathead">Dena baaki (Payable)</div><div class="value">${fmt(-sum(owe.map(r=>r.n)))}</div><div class="hint">${owe.length} party</div></div><div class="stat"><div class="stathead">Net ${profit>=0?'Profit':'Loss'}</div><div class="value ${profit>=0?'green':'red'}">${fmt(Math.abs(profit))}</div><div class="hint">Closing stock ke bina</div></div><div class="stat"><div class="stathead">Low stock items</div><div class="value">${low.length}</div><div class="hint">${esc(low.slice(0,2).map(p=>p.name).join(', ')||'Sab theek')}</div></div></div>
+ <div class="cols"><section class="panel"><div class="panelhead"><h3>Cash flow · 6 mahine</h3><button class="btn small" onclick="nav('expense')">Kharcha analysis</button></div><div class="chart">${months.map(m=>`<div class="m"><div class="bars"><span class="in" style="height:${m.in/max*100}%" title="Aaya ${fmt(m.in)}"></span><span class="out" style="height:${m.out/max*100}%" title="Gaya ${fmt(m.out)}"></span></div>${m.name}</div>`).join('')}</div><div class="legend"><span><i class="in"></i>Aaya</span><span><i class="out"></i>Gaya</span><span style="margin-left:auto">Is mahine: ${fmt(months[5].in)} / ${fmt(months[5].out)}</span></div></section>
+ <section class="panel"><div class="panelhead"><h3>Sabse zyada lena baaki</h3></div>${top(due,'Kisi se lena baaki nahi.')}<div class="panelhead" style="margin-top:16px"><h3>Sabse zyada dena baaki</h3></div>${top(owe,'Kisi ko dena baaki nahi.')}</section></div>
+ <section class="panel"><div class="panelhead"><h3>Recent entries</h3><button class="btn small" onclick="nav('vouchers')">View all</button></div>${voucherTable([...vs].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6))}</section>`}
+
+// Statement rows with date range, used by Ledger Statement and Cash/Bank Book
+function ledgerRows(lid,from,to){const l=ledgers().find(x=>x.id===lid);let run=(l.side==='Dr'?1:-1)*Number(l.opening||0),open=null,dr=0,cr=0;const rows=[];
+ [...vouchers()].sort((a,b)=>a.date.localeCompare(b.date)).forEach(v=>v.lines.forEach(x=>{if(x.ledgerId!==lid)return;if(to&&v.date>to)return;if(from&&v.date<from){run+=x.dr-x.cr;return}if(open===null)open=run;run+=x.dr-x.cr;dr+=x.dr;cr+=x.cr;rows.push({v,dr:x.dr,cr:x.cr,bal:run,other:v.lines.filter(y=>y.ledgerId!==lid).map(y=>ledgers().find(z=>z.id===y.ledgerId)?.name||y.ledger).join(', ')})}));
+ return{l,open:open===null?run:open,close:run,dr,cr,rows}}
+function statementTable(s,inLabel,outLabel){return `<div class="rline"><span>Opening balance</span><b>${fmtBal(s.open)}</b></div><div class="rline"><span>${inLabel}</span><b>${fmt(s.dr)}</b></div><div class="rline"><span>${outLabel}</span><b>${fmt(s.cr)}</b></div><div class="rline"><span>Closing balance</span><b>${fmtBal(s.close)}</b></div><div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>Date / Particulars</th><th class="right">${inLabel}</th><th class="right">${outLabel}</th><th class="right">Balance</th></tr></thead><tbody>${s.rows.map(r=>`<tr><td style="white-space:normal"><b>${esc(r.other)}</b><br><small class="muted">${datefmt(r.v.date)} · ${esc(r.v.no)}${r.v.narration?' · '+esc(r.v.narration):''}</small></td><td class="right">${r.dr?fmt(r.dr):''}</td><td class="right">${r.cr?fmt(r.cr):''}</td><td class="right">${fmtBal(r.bal)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">Is period me koi entry nahi.</td></tr>'}</tbody></table></div>`}
+const dateFilters=(fn,from='')=>`<label>From<input type="date" id="fromDate" class="filter" value="${from}" onchange="${fn}()"></label><label>To<input type="date" id="toDate" class="filter" onchange="${fn}()"></label>`;
+function ledgerReport(){return heading('BOOKS','Ledger Statement','Kisi bhi ledger ka hisaab, date ke hisaab se.',button('Print',"window.print()",false))+`<section class="panel"><div class="filters"><label>Ledger<select id="ledgerPick" class="filter" onchange="showLedger()">${[...ledgers()].sort((a,b)=>a.name.localeCompare(b.name)).map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join('')}</select></label>${dateFilters('showLedger')}</div><div id="ledgerStatement"></div></section>`}
+function showLedger(){const k=$('#ledgerPick').value;if(!k)return;$('#ledgerStatement').innerHTML=statementTable(ledgerRows(k,$('#fromDate').value,$('#toDate').value),'Debit','Credit')}
+function cashBookPage(){const money=ledgers().filter(l=>isMoney(l.id));return heading('BOOKS','Cash / Bank Book','Receipt, payment aur roz ka balance.',button('+ Receipt',"openVoucher('Receipt')")+button('+ Payment',"openVoucher('Payment')",false))+`<section class="panel"><div class="filters"><label>Account<select id="bookPick" class="filter" onchange="showBook()">${money.map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join('')}</select></label>${dateFilters('showBook',today().slice(0,8)+'01')}</div><div id="bookBody"></div></section>`}
+function showBook(){const k=$('#bookPick').value;$('#bookBody').innerHTML=k?statementTable(ledgerRows(k,$('#fromDate').value,$('#toDate').value),'Receipt','Payment'):'<div class="empty">Cash ya Bank ledger banayein.</div>'}
+
+// ---- Day-wise expense analysis ----
+function expensePage(){return heading('BOOKS','Expense Analysis','Din-wise kharcha, ledger ke hisaab se.',button('+ Kharcha entry',"openVoucher('Payment')")+button('+ Ledger',"openLedger()",false))+`<section class="panel"><div class="filters"><label>From<input type="date" id="expFrom" class="filter" value="${today().slice(0,8)+'01'}" onchange="showExpense()"></label><label>To<input type="date" id="expTo" class="filter" value="${today()}" onchange="showExpense()"></label><label class="expcheck"><input type="checkbox" id="expPur" onchange="showExpense()"> Purchase bhi jodein</label></div></section><div id="expBody"></div>`}
+function expenseData(from,to,withPurchase){const groups=EXPENSE.filter(g=>withPurchase||g!=='Purchase Accounts'),acc=new Map(ledgers().filter(l=>groups.includes(l.group)).map(l=>[l.id,l])),days={},heads={};
+ vouchers().forEach(v=>{if((from&&v.date<from)||(to&&v.date>to))return;v.lines.forEach(x=>{const l=acc.get(x.ledgerId),amt=Number(x.dr||0)-Number(x.cr||0);if(!l||!amt)return;const d=days[v.date]||(days[v.date]={total:0,items:[]});d.total+=amt;d.items.push({name:l.name,amt,v});heads[l.name]=(heads[l.name]||0)+amt})});
+ return{days,heads,total:sum(Object.values(heads))}}
+function showExpense(){const from=$('#expFrom').value,to=$('#expTo').value,box=$('#expBody');
+ if(from&&to&&from>to){box.innerHTML='<section class="panel"><div class="empty">"From" date "To" se pehle honi chahiye.</div></section>';return}
+ const e=expenseData(from,to,$('#expPur').checked),dates=Object.keys(e.days).sort();
+ if(!dates.length){box.innerHTML='<section class="panel"><div class="empty">Is period me koi kharcha nahi mila.<br>Kharcha ledger ka group Indirect Expenses, Direct Expenses, Courier, Service ya Advertisement rakhein.</div></section>';return}
+ const start=from||dates[0],end=to||dates[dates.length-1],all=[];for(const d=new Date(start+'T00:00:00');all.length<367;d.setDate(d.getDate()+1)){const k=d.toLocaleDateString('en-CA');if(k>end)break;all.push(k)}
+ const bars=all.length>62?dates:all,val=k=>sum([e.days[k]?.total||0]),max=Math.max(1,...bars.map(val)),top=dates.reduce((a,b)=>val(b)>val(a)?b:a),elapsed=Math.max(1,all.filter(k=>k<=today()||k<=dates[dates.length-1]).length),heads=Object.entries(e.heads).sort((a,b)=>b[1]-a[1]),hmax=Math.max(1,heads[0][1]);
+ const short=k=>new Date(k+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+ box.innerHTML=`<div class="stats"><div class="stat"><div class="stathead">Total kharcha</div><div class="value">${fmt(e.total)}</div><div class="hint">${dates.length} din kharcha hua</div></div><div class="stat"><div class="stathead">Roz ka average</div><div class="value">${fmt(e.total/elapsed)}</div><div class="hint">${elapsed} din par</div></div><div class="stat"><div class="stathead">Sabse zyada</div><div class="value red">${fmt(val(top))}</div><div class="hint">${datefmt(top)}</div></div><div class="stat"><div class="stathead">Aaj</div><div class="value">${fmt(val(today()))}</div><div class="hint">${datefmt(today())}</div></div></div>
+ <section class="panel"><div class="panelhead"><h3>Din-wise graph</h3></div><div class="expchart">${bars.map(k=>`<div title="${datefmt(k)}: ${fmt(val(k))}"><div class="col"><span class="in" style="height:${Math.max(0,val(k))/max*100}%"></span></div>${Number(k.slice(8))}</div>`).join('')}</div><div class="hint">${short(bars[0])} – ${short(bars[bars.length-1])} · sabse uncha ${fmt(max)}</div></section>
+ <div class="cols"><section class="panel"><div class="panelhead"><h3>Din-wise detail</h3><small class="muted">Date par tap karein</small></div>${[...dates].reverse().map(k=>`<details class="expday"><summary><span>${datefmt(k)}<small>${new Date(k+'T00:00:00').toLocaleDateString('en-IN',{weekday:'long'})} · ${e.days[k].items.length} entry</small></span><b>${fmt(val(k))}</b></summary>${e.days[k].items.map(i=>`<div class="rline" style="font-weight:400"><span>${esc(i.name)}<small class="muted"> · ${esc(i.v.no)}${i.v.narration?' · '+esc(i.v.narration):''}</small></span><b>${fmt(i.amt)}</b></div>`).join('')}</details>`).join('')}</section>
+ <section class="panel"><div class="panelhead"><h3>Kis cheez par kharcha</h3></div>${heads.map(([n,v])=>`<div class="exphead"><div class="rline" style="border:0;padding:0"><span>${esc(n)}</span><b>${fmt(v)} · ${e.total>0?Math.round(v/e.total*100):0}%</b></div><div class="track"><i style="width:${Math.max(0,v)/hmax*100}%"></i></div></div>`).join('')}</section></div>`;box.querySelector('.expchart').scrollLeft=1e5}
+
+// Reports on closing balances
+function trial(){const rows=netAll().filter(r=>Math.abs(r.n)>=.005).map(r=>({name:r.l.name,dr:r.n>0?r.n:0,cr:r.n<0?-r.n:0}));return{rows,dr:sum(rows.map(r=>r.dr)),cr:sum(rows.map(r=>r.cr))}}
+const reportBox=(title,list,total)=>`<div class="report"><h3>${title}</h3>${list.filter(x=>Math.abs(x[1])>=.005).map(([n,v])=>`<div class="rline" style="font-weight:400"><span>${esc(n)}</span><b>${v<0?'- ':''}${fmt(Math.abs(v))}</b></div>`).join('')}<div class="rline" style="font-weight:800"><span>Total</span><b>${total<0?'- ':''}${fmt(Math.abs(total))}</b></div></div>`;
+function pnl(){const rows=netAll(),inc=rows.filter(r=>INCOME.includes(r.l.group)).map(r=>[r.l.name,-r.n]),exp=rows.filter(r=>EXPENSE.includes(r.l.group)).map(r=>[r.l.name,r.n]),p=profitNow(rows);
+ return heading('REPORTS','Profit & Loss','Ledger-wise income aur kharcha.',button('Print',"window.print()",false))+`<div class="reportgrid">${reportBox('Kharcha / Purchase',exp,sum(exp.map(x=>x[1])))}${reportBox('Income / Sales',inc,sum(inc.map(x=>x[1])))}</div><section class="panel" style="margin-top:14px"><div class="rline"><span>Net ${p>=0?'Profit':'Loss'}</span><b class="${p>=0?'green':'red'}">${fmt(Math.abs(p))}</b></div></section><div class="notice">Opening aur closing stock is report me shamil nahi hai.</div>`}
+function balance(){const rows=netAll(),assets=rows.filter(r=>ASSET.includes(r.l.group)).map(r=>[r.l.name,r.n]),liab=rows.filter(r=>![...ASSET,...INCOME,...EXPENSE].includes(r.l.group)).map(r=>[r.l.name,-r.n]),p=profitNow(rows);liab.push([p>=0?'Net Profit':'Net Loss',p]);
+ const a=sum(assets.map(x=>x[1])),l=sum(liab.map(x=>x[1])),diff=Math.round((a-l)*100)/100;if(diff)(diff>0?liab:assets).push(['Opening balance ka difference',Math.abs(diff)]);
+ return heading('REPORTS','Balance Sheet','Closing balance ke hisaab se.',button('Print',"window.print()",false))+`<div class="reportgrid">${reportBox('Liabilities',liab,sum(liab.map(x=>x[1])))}${reportBox('Assets',assets,sum(assets.map(x=>x[1])))}</div>${diff?'<div class="notice" style="margin-top:14px">Opening balances me Debit aur Credit barabar nahi hain. Account Masters me opening balance check karein.</div>':''}<div class="notice" style="margin-top:14px">Closing stock shamil nahi hai. Final accounts ke liye CA se check karwayein.</div>`}
+
+// ---- Fast entry: searchable account picker ----
+function pickers(){document.querySelectorAll('#modal select.cAcc,#modal #voucherForm select[name^=ledger],#view #ledgerPick').forEach(makePicker)}
+function makePicker(sel){if(sel.dataset.pick)return;sel.dataset.pick=1;sel.required=false;sel.hidden=true;
+ const box=document.createElement('div');box.className='pickbox';box.innerHTML='<input type="text" autocomplete="off" placeholder="Ledger ka naam likhein…" aria-label="Ledger search"><div class="list"></div>';sel.after(box);
+ const input=box.querySelector('input'),list=box.querySelector('.list');let at=0;
+ const current=()=>ledgers().find(l=>l.id===sel.value)?.name||'';
+ const show=()=>{const q=input.value===current()?'':input.value.trim(),found=ledgers().filter(l=>l.name.toLowerCase().includes(q.toLowerCase())).sort((a,b)=>a.name.localeCompare(b.name));
+  list.innerHTML=found.map(l=>`<button type="button" data-k="${l.id}"><span>${esc(l.name)}</span><small>${fmtBal(balanceOf(l.id))}</small></button>`).join('')+(sel.id==='ledgerPick'?'':`<button type="button" data-new="1">+ Naya ledger${q?' “'+esc(q)+'”':''}</button>`);at=0;mark();box.classList.add('open')};
+ const mark=()=>[...list.children].forEach((b,i)=>b.classList.toggle('on',i===at));
+ const choose=k=>{sel.value=k;input.value=current();box.classList.remove('open');sel.dispatchEvent(new Event('change',{bubbles:true}))};
+ const pickItem=b=>{if(!b)return;if(b.dataset.new){const q=input.value===current()?'':input.value.trim();box.classList.remove('open');quickLedger(q,choose)}else choose(b.dataset.k)};
+ input.value=current();
+ input.oninput=e=>{e.stopPropagation();show()};input.onchange=e=>e.stopPropagation();
+ input.onfocus=()=>{input.select();show()};input.onclick=show;
+ input.onblur=()=>setTimeout(()=>{box.classList.remove('open');input.value=current()},200);
+ input.onkeydown=e=>{const open=box.classList.contains('open');if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();at=Math.max(0,Math.min(list.children.length-1,at+(e.key==='ArrowDown'?1:-1)));mark();list.children[at]?.scrollIntoView({block:'nearest'})}else if(e.key==='Enter'&&open){e.preventDefault();e.stopPropagation();pickItem(list.children[at]);nextField(input)}else if(e.key==='Escape')box.classList.remove('open')};
+ list.onmousedown=e=>e.preventDefault();list.onclick=e=>pickItem(e.target.closest('button'))}
+function quickLedger(name,done){const w=document.createElement('div');w.className='modalback show';w.style.zIndex=14;
+ w.innerHTML=`<form class="modal"><h2>Naya ledger</h2><div class="field"><label>Naam *</label><input name="name" required value="${esc(name)}"></div><div class="formgrid"><div class="field"><label>Under group</label><select name="group">${groups.map(g=>`<option ${g==='Sundry Debtors'?'selected':''}>${g}</option>`).join('')}</select></div><div class="field"><label>Opening balance ₹</label><input name="opening" type="number" min="0" step=".01" value="0"></div><div class="field"><label>Dr / Cr</label><select name="side"><option>Dr</option><option>Cr</option></select></div></div><div class="modalfoot"><button type="button" class="btn">Cancel</button><button class="btn primary">Save ledger</button></div></form>`;
+ document.body.appendChild(w);const f=w.firstElementChild;f.querySelector('[type=button]').onclick=()=>w.remove();
+ f.onsubmit=e=>{e.preventDefault();const l=createLedger(new FormData(f));if(!l)return;w.remove();save();document.querySelectorAll('#modal select.cAcc,#modal select[name^=ledger]').forEach(s=>s.add(new Option(l.name,l.id)));done(l.id)};
+ f.querySelector('input').focus()}
+function createLedger(f){const name=String(f.get('name')).trim();if(!name)return null;if(ledgers().some(l=>l.name.toLowerCase()===name.toLowerCase())){toast('Is naam ka ledger pehle se hai.');return null}const l={id:id(),company:db.active,name,group:f.get('group'),opening:Number(f.get('opening')||0),side:f.get('side')};db.ledgers.push(l);return l}
+new MutationObserver(pickers).observe($('#modal'),{childList:true,subtree:true});
+new MutationObserver(pickers).observe($('#view'),{childList:true});
+
+// Enter = next field, Ctrl+S = save, Alt+key = new entry
+function nextField(el){const form=el.closest('form');if(!form)return;const all=[...form.querySelectorAll('input,select,textarea')].filter(x=>!x.disabled&&x.type!=='hidden'&&x.offsetParent);const next=all[all.indexOf(el)+1];
+ if(next){next.focus();return}
+ if(form.id==='cashForm'&&!editingId){const last=$('#cashRows').lastElementChild;if(Number(last.querySelector('.cAmt').value)>0){addCashRow();setTimeout(()=>$('#cashRows').lastElementChild.querySelector('.pickbox input')?.focus(),0);return}}
+ form.querySelector('.modalfoot .primary')?.focus()}
+document.addEventListener('keydown',e=>{if($('#appLayout').style.display==='none')return;const open=$('#backdrop').classList.contains('show'),t=e.target;
+ if(open&&e.key==='Enter'&&!e.ctrlKey&&/^(INPUT|SELECT)$/.test(t.tagName)&&!e.defaultPrevented&&t.closest('#modal form')){e.preventDefault();nextField(t);return}
+ if(open&&(e.ctrlKey||e.metaKey)&&(e.key.toLowerCase()==='s'||e.key==='Enter')){e.preventDefault();$('#modal form')?.requestSubmit();return}
+ if(open&&e.key==='Escape'&&!t.closest('.pickbox')){closeModal();return}
+ if(!e.altKey||open)return;const act={KeyR:()=>openVoucher('Receipt'),KeyP:()=>openVoucher('Payment'),KeyJ:()=>openVoucher('Journal'),KeyC:()=>openVoucher('Contra'),KeyS:()=>openTradeInvoice('Sales'),KeyU:()=>openTradeInvoice('Purchase'),KeyB:()=>nav('balances')}[e.code];if(act){e.preventDefault();act()}});
+
+// Mobile menu and bottom bar
+document.body.insertAdjacentHTML('beforeend','<div class="scrim"></div>');
+$('.scrim').onclick=()=>document.body.classList.remove('menu');
+$('.top').insertAdjacentHTML('afterbegin','<button class="btn small menubtn" aria-label="Menu" onclick="document.body.classList.add(\'menu\')">☰</button>');
+$('#appLayout').insertAdjacentHTML('beforeend',`<div class="tabbar">${[['▦','Home',"nav('dashboard')"],['↓','Receipt',"openVoucher('Receipt')"],['↑','Payment',"openVoucher('Payment')"],['₹','Balances',"nav('balances')"],['☰','Menu',"document.body.classList.add('menu')"]].map(([i,t,f])=>`<button onclick="${f}"><i>${i}</i>${t}</button>`).join('')}</div>`);
+$('#nav').addEventListener('click',()=>document.body.classList.remove('menu'));
+showApp();startCloud();
+</script></body></html>
